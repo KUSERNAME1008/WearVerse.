@@ -1,0 +1,924 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order List | WearVerse Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    background: #f7f6f2;
+    color: #292720;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    background: #292720;
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.tagline {
+    color: #c29b71;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+    margin-bottom: 45px;
+}
+
+.menu-title {
+    color: #99958b;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 25px 0 12px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #d5d1c9;
+    padding: 13px 15px;
+    margin-bottom: 7px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #a27b52;
+    color: white;
+}
+
+.logout {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    right: 20px;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding: 30px 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+}
+
+.admin-label {
+    background: #eee7dd;
+    color: #87623e;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* INTRO */
+
+.intro {
+    background: linear-gradient(120deg, #39352e, #71604c);
+    color: white;
+    padding: 28px 30px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.intro p {
+    color: #e3d8c9;
+    font-size: 13px;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #eeeae3;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.stat-card p {
+    color: #888176;
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    margin-top: 9px;
+}
+
+/* ORDER TABLE */
+
+.content-card {
+    background: white;
+    border: 1px solid #eeeae3;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-box,
+.filter-select {
+    padding: 12px 14px;
+    border: 1px solid #e5e0d8;
+    border-radius: 7px;
+    outline: none;
+    background: #faf9f6;
+    font-size: 12px;
+}
+
+.search-box {
+    width: 260px;
+}
+
+.filter-select:focus,
+.search-box:focus {
+    border-color: #a27b52;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+th {
+    text-align: left;
+    padding: 15px 12px;
+    font-size: 11px;
+    color: #817b70;
+    background: #faf9f6;
+    font-weight: 700;
+}
+
+td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #eeeae3;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.order-id {
+    color: #a27b52;
+    font-weight: 700;
+}
+
+.customer-name {
+    font-weight: 600;
+}
+
+.customer-email {
+    font-size: 11px;
+    color: #888176;
+    margin-top: 4px;
+}
+
+.status-select {
+    padding: 8px;
+    border: 1px solid #e5e0d8;
+    border-radius: 6px;
+    background: #faf9f6;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.view-btn {
+    background: #a27b52;
+    color: white;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.view-btn:hover {
+    background: #87623e;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #888176;
+}
+
+.note {
+    color: #888176;
+    font-size: 12px;
+    margin-top: 17px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    width: 650px;
+    max-width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    border-radius: 13px;
+    padding: 28px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.modal-header h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+.close-btn {
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.detail {
+    padding: 11px 0;
+    border-bottom: 1px solid #eeeae3;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.detail strong {
+    display: inline-block;
+    width: 145px;
+}
+
+.product-heading {
+    font-family: 'Playfair Display', serif;
+    margin: 22px 0 12px;
+}
+
+.product-item {
+    background: #faf9f6;
+    padding: 13px;
+    border-radius: 7px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.total-box {
+    background: #eee7dd;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 18px;
+    line-height: 2;
+    font-size: 13px;
+}
+
+.total-box h3 {
+    font-size: 18px;
+    color: #87623e;
+}
+
+@media(max-width: 850px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+        padding: 25px 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .logout {
+        position: static;
+        margin-top: 15px;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">WEARVERSE</div>
+    <div class="tagline">YOUR STYLE. YOUR WORLD.</div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <a href="profile.html">👤 &nbsp; Profile</a>
+    <a href="client.html">👥 &nbsp; Client List</a>
+    <a href="orderlist.html" class="active">📦 &nbsp; Order List</a>
+    <a href="feedback review list.html">⭐ &nbsp; Feedback & Reviews</a>
+
+    <div class="logout">
+        <a href="#" onclick="logout()">↪ &nbsp; Logout</a>
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <div class="topbar">
+        <h1>Order Management</h1>
+        <span class="admin-label">ADMIN PANEL</span>
+    </div>
+
+
+    <section class="intro">
+        <h2>Customer Orders</h2>
+        <p>Track, review and manage all orders placed through WearVerse.</p>
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Orders</p>
+            <h2 id="totalOrders">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Sales</p>
+            <h2 id="totalSales">₹0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Pending Orders</p>
+            <h2 id="pendingOrders">0</h2>
+        </div>
+
+    </section>
+
+
+    <!-- ORDER TABLE -->
+
+    <section class="content-card">
+
+        <div class="section-heading">
+
+            <h2>All Orders</h2>
+
+            <div class="filters">
+
+                <input
+                    type="text"
+                    class="search-box"
+                    id="searchInput"
+                    placeholder="Search order or customer..."
+                    oninput="displayOrders()">
+
+                <select
+                    class="filter-select"
+                    id="statusFilter"
+                    onchange="displayOrders()">
+
+                    <option value="All">All Status</option>
+                    <option value="Order Placed">Order Placed</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Confirmed">Confirmed</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ORDER ID</th>
+                        <th>CUSTOMER</th>
+                        <th>DATE</th>
+                        <th>PAYMENT</th>
+                        <th>AMOUNT</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody id="orderTable"></tbody>
+
+            </table>
+
+            <div class="empty" id="emptyMessage" style="display:none;">
+                No orders found.
+            </div>
+
+        </div>
+
+        <p class="note">
+            Changes to order status are automatically saved.
+        </p>
+
+    </section>
+
+</main>
+</div>
+
+
+<!-- ORDER DETAILS MODAL -->
+
+<div class="modal" id="orderModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Order Details</h2>
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+
+        <div id="orderDetails"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// ADMIN LOGIN CHECK
+
+const currentAdmin = JSON.parse(localStorage.getItem("currentAdmin"));
+
+if (!currentAdmin) {
+    window.location.href = "loginpage.html";
+}
+
+
+// GET ORDERS
+
+let orders = JSON.parse(localStorage.getItem("wearverseOrders")) || [];
+
+
+// SAVE ORDERS
+
+function saveOrders() {
+    localStorage.setItem("wearverseOrders", JSON.stringify(orders));
+}
+
+
+// SAFE TEXT
+
+function safeText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+
+// FORMAT PRICE
+
+function money(value) {
+    return Number(value || 0).toLocaleString("en-IN", {
+        style: "currency",
+        currency: "INR"
+    });
+}
+
+
+// LOAD STATISTICS
+
+function loadStatistics() {
+
+    orders = JSON.parse(localStorage.getItem("wearverseOrders")) || [];
+
+    const totalSales = orders.reduce(
+        (sum, order) => sum + Number(order.total || 0), 0
+    );
+
+    const pending = orders.filter(order =>
+        ["Pending", "Order Placed"].includes(order.status || "Order Placed")
+    ).length;
+
+    document.getElementById("totalOrders").innerText = orders.length;
+
+    document.getElementById("totalSales").innerText =
+        money(totalSales);
+
+    document.getElementById("pendingOrders").innerText = pending;
+
+}
+
+
+// DISPLAY ORDERS
+
+function displayOrders() {
+
+    orders = JSON.parse(localStorage.getItem("wearverseOrders")) || [];
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const statusFilter = document.getElementById("statusFilter").value;
+
+    const filtered = orders
+        .map((order, index) => ({ order, index }))
+        .filter(item => {
+
+            const order = item.order;
+            const customer = order.customer || {};
+
+            const matchesSearch =
+                String(order.orderId || "").toLowerCase().includes(search) ||
+                String(customer.name || "").toLowerCase().includes(search) ||
+                String(customer.email || "").toLowerCase().includes(search);
+
+            const matchesStatus =
+                statusFilter === "All" ||
+                (order.status || "Order Placed") === statusFilter;
+
+            return matchesSearch && matchesStatus;
+
+        })
+        .reverse();
+
+    const table = document.getElementById("orderTable");
+
+    table.innerHTML = "";
+
+    document.getElementById("emptyMessage").style.display =
+        filtered.length === 0 ? "block" : "none";
+
+
+    filtered.forEach(item => {
+
+        const order = item.order;
+        const index = item.index;
+        const customer = order.customer || {};
+
+        const row = document.createElement("tr");
+
+        const status = order.status || "Order Placed";
+
+        row.innerHTML = `
+
+            <td class="order-id">
+                ${safeText(order.orderId || "N/A")}
+            </td>
+
+            <td>
+                <div class="customer-name">
+                    ${safeText(customer.name || "Customer")}
+                </div>
+
+                <div class="customer-email">
+                    ${safeText(customer.email || "N/A")}
+                </div>
+            </td>
+
+            <td>${safeText(order.orderDate || "N/A")}</td>
+
+            <td>${safeText(order.paymentMethod || "N/A")}</td>
+
+            <td>${money(order.total)}</td>
+
+            <td>
+                <select class="status-select"
+                    onchange="updateStatus(${index}, this.value)">
+
+                    ${[
+                        "Order Placed",
+                        "Pending",
+                        "Confirmed",
+                        "Shipped",
+                        "Delivered",
+                        "Cancelled"
+                    ].map(value => `
+                        <option value="${value}"
+                            ${status === value ? "selected" : ""}>
+                            ${value}
+                        </option>
+                    `).join("")}
+
+                </select>
+            </td>
+
+            <td>
+                <button class="view-btn"
+                    onclick="viewOrder(${index})">
+                    View
+                </button>
+            </td>
+
+        `;
+
+        table.appendChild(row);
+
+    });
+
+}
+
+
+// UPDATE ORDER STATUS
+
+function updateStatus(index, newStatus) {
+
+    orders = JSON.parse(localStorage.getItem("wearverseOrders")) || [];
+
+    if (!orders[index]) return;
+
+    orders[index].status = newStatus;
+
+    saveOrders();
+
+    loadStatistics();
+    displayOrders();
+
+}
+
+
+// VIEW ORDER DETAILS
+
+function viewOrder(index) {
+
+    orders = JSON.parse(localStorage.getItem("wearverseOrders")) || [];
+
+    const order = orders[index];
+
+    if (!order) return;
+
+    const customer = order.customer || {};
+    const products = order.products || [];
+
+    let html = `
+
+        <div class="detail">
+            <strong>Order ID:</strong>
+            ${safeText(order.orderId || "N/A")}
+        </div>
+
+        <div class="detail">
+            <strong>Order Date:</strong>
+            ${safeText(order.orderDate || "N/A")}
+        </div>
+
+        <div class="detail">
+            <strong>Customer Name:</strong>
+            ${safeText(customer.name || "N/A")}
+        </div>
+
+        <div class="detail">
+            <strong>Email:</strong>
+            ${safeText(customer.email || "N/A")}
+        </div>
+
+        <div class="detail">
+            <strong>Phone:</strong>
+            ${safeText(customer.phone || "N/A")}
+        </div>
+
+        <div class="detail">
+            <strong>Address:</strong>
+            ${safeText(customer.address || "N/A")}
+        </div>
+
+        <div class="detail">
+            <strong>City:</strong>
+            ${safeText(customer.city || "N/A")}
+        </div>
+
+        <div class="detail">
+            <strong>State:</strong>
+            ${safeText(customer.state || "N/A")}
+        </div>
+
+        <div class="detail">
+            <strong>PIN Code:</strong>
+            ${safeText(customer.pincode || "N/A")}
+        </div>
+
+        <div class="detail">
+            <strong>Payment:</strong>
+            ${safeText(order.paymentMethod || "N/A")}
+        </div>
+
+        <div class="detail">
+            <strong>Status:</strong>
+            ${safeText(order.status || "Order Placed")}
+        </div>
+
+        <h3 class="product-heading">Products Ordered</h3>
+
+    `;
+
+
+    if (products.length === 0) {
+
+        html += `<p>No product information available.</p>`;
+
+    } else {
+
+        products.forEach(product => {
+
+            html += `
+
+                <div class="product-item">
+
+                    <strong>${safeText(product.name || "Product")}</strong><br>
+
+                    Category: ${safeText(product.category || "N/A")}<br>
+
+                    Size: ${safeText(product.size || "N/A")}<br>
+
+                    Colour: ${safeText(product.color || "N/A")}<br>
+
+                    Quantity: ${Number(product.quantity || 1)}<br>
+
+                    Price: ${money(product.price)}
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+
+    html += `
+
+        <div class="total-box">
+
+            Subtotal: ${money(order.subtotal)}<br>
+
+            GST: ${money(order.gst)}<br>
+
+            <h3>Total Amount: ${money(order.total)}</h3>
+
+        </div>
+
+    `;
+
+
+    document.getElementById("orderDetails").innerHTML = html;
+
+    document.getElementById("orderModal").style.display = "flex";
+
+}
+
+
+// CLOSE MODAL
+
+function closeModal() {
+    document.getElementById("orderModal").style.display = "none";
+}
+
+document.getElementById("orderModal").addEventListener("click", function(e) {
+    if (e.target === this) {
+        closeModal();
+    }
+});
+
+
+// LOGOUT
+
+function logout() {
+
+    if (confirm("Are you sure you want to logout?")) {
+        localStorage.removeItem("currentAdmin");
+        window.location.href = "../index.html";
+    }
+
+}
+
+
+// INITIALIZE PAGE
+
+loadStatistics();
+displayOrders();
+
+</script>
+
+</body>
+</html>

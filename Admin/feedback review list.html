@@ -1,0 +1,634 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback & Reviews - WearVerse Admin</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f7f6f2;
+            color: #292720;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #292720;
+            color: white;
+            padding: 30px 20px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            color: #c29b71;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        .menu-title {
+            color: #a9a49b;
+            font-size: 11px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #d7d3cb;
+            padding: 13px 12px;
+            border-radius: 7px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #a27b52;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #817c72;
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        .logout {
+            border: 1px solid #a27b52;
+            color: #8c6845;
+            background: transparent;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logout:hover {
+            background: #a27b52;
+            color: white;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px #00000008;
+        }
+
+        .stat-card p {
+            color: #817c72;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 27px;
+            color: #a27b52;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 3px 15px #00000008;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar input,
+        .toolbar select {
+            padding: 11px 13px;
+            border: 1px solid #e2ded6;
+            border-radius: 6px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .toolbar input:focus,
+        .toolbar select:focus {
+            border-color: #a27b52;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+            background: #f7f6f2;
+            padding: 14px;
+            font-size: 12px;
+            color: #777166;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 16px 14px;
+            border-bottom: 1px solid #eeeae3;
+            font-size: 13px;
+        }
+
+        .stars {
+            color: #c28b35;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .pending {
+            background: #fff0d9;
+            color: #98631e;
+        }
+
+        .reviewed {
+            background: #e3f3e7;
+            color: #357447;
+        }
+
+        .action-btn {
+            border: none;
+            background: #f0ebe4;
+            color: #725437;
+            padding: 7px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 2px;
+            font-size: 12px;
+        }
+
+        .action-btn:hover {
+            background: #a27b52;
+            color: white;
+        }
+
+        .delete-btn {
+            background: #fbe8e6;
+            color: #b33b32;
+        }
+
+        .delete-btn:hover {
+            background: #b33b32;
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 15px;
+            color: #817c72;
+        }
+
+        .empty strong {
+            display: block;
+            font-size: 17px;
+            color: #39352e;
+            margin-bottom: 8px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0008;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 28px;
+            border-radius: 12px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-box h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+        }
+
+        .modal-box p {
+            margin-bottom: 13px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .close-btn {
+            float: right;
+            border: none;
+            background: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 850px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin-right: 5px;
+            }
+
+            .main {
+                padding: 22px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">WEARVERSE</div>
+        <div class="tagline">YOUR STYLE. YOUR WORLD.</div>
+
+        <div class="menu-title">ADMIN MENU</div>
+
+        <a href="profile.html">👤 &nbsp; Profile</a>
+        <a href="client.html">👥 &nbsp; Client List</a>
+        <a href="orderlist.html">📦 &nbsp; Order List</a>
+        <a href="feedback review list.html" class="active">⭐ &nbsp; Feedback & Reviews</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Feedback & Reviews</h1>
+                <p class="subtitle">Manage customer feedback and reviews</p>
+            </div>
+
+            <button class="logout" onclick="logout()">Logout</button>
+        </div>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Reviews</p>
+                <h2 id="totalReviews">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Reviews</p>
+                <h2 id="pendingReviews">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Reviewed</p>
+                <h2 id="reviewedReviews">0</h2>
+            </div>
+        </section>
+
+        <section class="content-card">
+
+            <div class="toolbar">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by customer name or email..."
+                    oninput="displayReviews()"
+                >
+
+                <select id="ratingFilter" onchange="displayReviews()">
+                    <option value="all">All Ratings</option>
+                    <option value="5">5 Stars</option>
+                    <option value="4">4 Stars</option>
+                    <option value="3">3 Stars</option>
+                    <option value="2">2 Stars</option>
+                    <option value="1">1 Star</option>
+                </select>
+
+                <select id="statusFilter" onchange="displayReviews()">
+                    <option value="all">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Reviewed">Reviewed</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Rating</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reviewTable"></tbody>
+                </table>
+            </div>
+
+            <div class="empty" id="emptyMessage" style="display:none;">
+                <strong>No feedback found</strong>
+                Customer feedback will appear here when submitted.
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- Feedback Details Modal -->
+<div class="modal" id="reviewModal">
+    <div class="modal-box">
+        <button class="close-btn" onclick="closeModal()">×</button>
+
+        <h2>Feedback Details</h2>
+
+        <p><strong>Customer:</strong> <span id="detailName"></span></p>
+        <p><strong>Email:</strong> <span id="detailEmail"></span></p>
+        <p><strong>Rating:</strong> <span id="detailRating"></span></p>
+        <p><strong>Subject:</strong> <span id="detailSubject"></span></p>
+        <p><strong>Date:</strong> <span id="detailDate"></span></p>
+        <p><strong>Message:</strong></p>
+        <p id="detailMessage"></p>
+    </div>
+</div>
+
+<script>
+    // Admin login check
+    const currentAdmin = JSON.parse(localStorage.getItem("currentAdmin"));
+
+    if (!currentAdmin) {
+        window.location.href = "loginpage.html";
+    }
+
+    // Read feedback from localStorage
+    function getReviews() {
+        return JSON.parse(localStorage.getItem("wearverseFeedback")) || [];
+    }
+
+    // Update dashboard statistics
+    function loadStatistics() {
+        const reviews = getReviews();
+
+        document.getElementById("totalReviews").textContent = reviews.length;
+
+        document.getElementById("pendingReviews").textContent =
+            reviews.filter(review => (review.status || "Pending") === "Pending").length;
+
+        document.getElementById("reviewedReviews").textContent =
+            reviews.filter(review => review.status === "Reviewed").length;
+    }
+
+    // Display feedback
+    function displayReviews() {
+        const reviews = getReviews();
+        const search = document.getElementById("searchInput").value.toLowerCase();
+        const rating = document.getElementById("ratingFilter").value;
+        const status = document.getElementById("statusFilter").value;
+
+        const filteredReviews = reviews.filter(review => {
+            const matchesSearch =
+                (review.name || "").toLowerCase().includes(search) ||
+                (review.email || "").toLowerCase().includes(search);
+
+            const matchesRating =
+                rating === "all" || String(review.rating) === rating;
+
+            const reviewStatus = review.status || "Pending";
+            const matchesStatus =
+                status === "all" || reviewStatus === status;
+
+            return matchesSearch && matchesRating && matchesStatus;
+        });
+
+        const table = document.getElementById("reviewTable");
+        table.innerHTML = "";
+
+        document.getElementById("emptyMessage").style.display =
+            filteredReviews.length === 0 ? "block" : "none";
+
+        filteredReviews.forEach(review => {
+            const index = reviews.indexOf(review);
+            const reviewStatus = review.status || "Pending";
+            const stars = "★".repeat(
+                Math.max(0, Math.min(5, Number(review.rating) || 0))
+            );
+
+            const row = document.createElement("tr");
+
+            const customerCell = document.createElement("td");
+            customerCell.textContent = review.name || "Customer";
+
+            const ratingCell = document.createElement("td");
+            ratingCell.className = "stars";
+            ratingCell.textContent = stars || "Not rated";
+
+            const subjectCell = document.createElement("td");
+            subjectCell.textContent = review.subject || "General Feedback";
+
+            const dateCell = document.createElement("td");
+            dateCell.textContent = review.date || "—";
+
+            const statusCell = document.createElement("td");
+            const statusBadge = document.createElement("span");
+            statusBadge.className = "status " +
+                (reviewStatus === "Reviewed" ? "reviewed" : "pending");
+            statusBadge.textContent = reviewStatus;
+            statusCell.appendChild(statusBadge);
+
+            const actionCell = document.createElement("td");
+
+            const viewButton = document.createElement("button");
+            viewButton.className = "action-btn";
+            viewButton.textContent = "View";
+            viewButton.onclick = () => viewReview(index);
+
+            const statusButton = document.createElement("button");
+            statusButton.className = "action-btn";
+            statusButton.textContent =
+                reviewStatus === "Reviewed" ? "Mark Pending" : "Mark Reviewed";
+            statusButton.onclick = () => toggleStatus(index);
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "action-btn delete-btn";
+            deleteButton.textContent = "Delete";
+            deleteButton.onclick = () => deleteReview(index);
+
+            actionCell.append(viewButton, statusButton, deleteButton);
+
+            row.append(
+                customerCell,
+                ratingCell,
+                subjectCell,
+                dateCell,
+                statusCell,
+                actionCell
+            );
+
+            table.appendChild(row);
+        });
+
+        loadStatistics();
+    }
+
+    // View full feedback
+    function viewReview(index) {
+        const review = getReviews()[index];
+
+        if (!review) return;
+
+        document.getElementById("detailName").textContent =
+            review.name || "Customer";
+
+        document.getElementById("detailEmail").textContent =
+            review.email || "Not provided";
+
+        document.getElementById("detailRating").textContent =
+            review.rating ? review.rating + " / 5 Stars" : "Not rated";
+
+        document.getElementById("detailSubject").textContent =
+            review.subject || "General Feedback";
+
+        document.getElementById("detailDate").textContent =
+            review.date || "—";
+
+        document.getElementById("detailMessage").textContent =
+            review.message || "No message provided.";
+
+        document.getElementById("reviewModal").style.display = "flex";
+    }
+
+    // Mark as reviewed or pending
+    function toggleStatus(index) {
+        const reviews = getReviews();
+
+        if (!reviews[index]) return;
+
+        reviews[index].status =
+            reviews[index].status === "Reviewed" ? "Pending" : "Reviewed";
+
+        localStorage.setItem("wearverseFeedback", JSON.stringify(reviews));
+
+        displayReviews();
+    }
+
+    // Delete feedback
+    function deleteReview(index) {
+        if (!confirm("Are you sure you want to delete this feedback?")) {
+            return;
+        }
+
+        const reviews = getReviews();
+        reviews.splice(index, 1);
+
+        localStorage.setItem("wearverseFeedback", JSON.stringify(reviews));
+
+        displayReviews();
+    }
+
+    function closeModal() {
+        document.getElementById("reviewModal").style.display = "none";
+    }
+
+    function logout() {
+        localStorage.removeItem("currentAdmin");
+        window.location.href = "../index.html";
+    }
+
+    // Close modal when clicking outside it
+    document.getElementById("reviewModal").addEventListener("click", function(event) {
+        if (event.target === this) {
+            closeModal();
+        }
+    });
+
+    displayReviews();
+</script>
+
+</body>
+</html>

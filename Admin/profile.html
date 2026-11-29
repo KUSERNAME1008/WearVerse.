@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Profile | WearVerse</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    background: #f7f6f2;
+    color: #292720;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    background: #292720;
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.tagline {
+    color: #c29b71;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 45px;
+}
+
+.menu-title {
+    color: #99958b;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 25px 0 12px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #d5d1c9;
+    padding: 13px 15px;
+    margin-bottom: 7px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #a27b52;
+    color: white;
+}
+
+.logout {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    right: 20px;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding: 30px 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.topbar h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+}
+
+.admin-label {
+    background: #eee7dd;
+    color: #87623e;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* PROFILE HEADER */
+
+.welcome {
+    background: linear-gradient(120deg, #39352e, #71604c);
+    color: white;
+    border-radius: 15px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #d8c3a9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #4b3b2b;
+    font-size: 35px;
+    font-weight: bold;
+    border: 4px solid #e4c7a3;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.welcome p {
+    color: #e3d8c9;
+    font-size: 13px;
+}
+
+/* CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #eeeae3;
+}
+
+.stat-card span {
+    color: #888176;
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    font-size: 26px;
+    margin-top: 9px;
+}
+
+/* PROFILE DETAILS */
+
+.content-card {
+    background: white;
+    border: 1px solid #eeeae3;
+    padding: 28px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.card-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+}
+
+.edit-btn {
+    background: #a27b52;
+    border: none;
+    color: white;
+    padding: 10px 19px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    color: #817b70;
+    margin-bottom: 9px;
+}
+
+.field input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e5e0d8;
+    border-radius: 7px;
+    outline: none;
+    background: #faf9f6;
+    color: #292720;
+}
+
+.field input:focus {
+    border-color: #a27b52;
+}
+
+.field input:disabled {
+    cursor: not-allowed;
+}
+
+.actions {
+    margin-top: 25px;
+    display: none;
+    gap: 12px;
+}
+
+.save-btn, .cancel-btn {
+    border: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.save-btn {
+    background: #292720;
+    color: white;
+}
+
+.cancel-btn {
+    background: #eeeae3;
+    color: #292720;
+}
+
+.message {
+    margin-top: 15px;
+    color: #52764d;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+        padding: 25px 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .logout {
+        position: static;
+        margin-top: 15px;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">WEARVERSE</div>
+    <div class="tagline">YOUR STYLE. YOUR WORLD.</div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <a href="profile.html" class="active">👤 &nbsp; Profile</a>
+    <a href="client.html">👥 &nbsp; Client List</a>
+    <a href="orderlist.html">📦 &nbsp; Order List</a>
+    <a href="feedback review list.html">⭐ &nbsp; Feedback & Reviews</a>
+
+    <div class="logout">
+        <a href="#" onclick="logout()">↪ &nbsp; Logout</a>
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <div class="topbar">
+        <h2>My Profile</h2>
+        <span class="admin-label">ADMIN PANEL</span>
+    </div>
+
+
+    <!-- PROFILE BANNER -->
+
+    <section class="welcome">
+
+        <div class="avatar" id="avatar">A</div>
+
+        <div>
+            <h1 id="welcomeName">Welcome, Admin!</h1>
+            <p>Administrator · WearVerse Online Store</p>
+            <p style="margin-top:8px;">Manage your account and personal information.</p>
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>Total Orders</span>
+            <h2 id="totalOrders">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Total Customers</span>
+            <h2 id="totalCustomers">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Account Status</span>
+            <h2 style="color:#62835c;font-size:20px;">Active</h2>
+        </div>
+
+    </section>
+
+
+    <!-- PERSONAL INFORMATION -->
+
+    <section class="content-card">
+
+        <div class="card-heading">
+            <h2>Personal Information</h2>
+            <button class="edit-btn" onclick="enableEdit()">Edit Profile</button>
+        </div>
+
+        <form id="profileForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label>Full Name</label>
+                    <input type="text" id="adminName" disabled required>
+                </div>
+
+                <div class="field">
+                    <label>Email Address</label>
+                    <input type="email" id="adminEmail" disabled required>
+                </div>
+
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input type="tel" id="adminPhone" maxlength="10"
+                    pattern="[6-9][0-9]{9}" disabled required>
+                </div>
+
+                <div class="field">
+                    <label>Role</label>
+                    <input type="text" value="Administrator" disabled>
+                </div>
+
+            </div>
+
+            <div class="actions" id="actions">
+                <button type="submit" class="save-btn">Save Changes</button>
+                <button type="button" class="cancel-btn"
+                onclick="cancelEdit()">Cancel</button>
+            </div>
+
+            <p class="message" id="message"></p>
+
+        </form>
+
+    </section>
+
+
+    <!-- SECURITY -->
+
+    <section class="content-card">
+
+        <div class="card-heading">
+            <h2>Account Security</h2>
+        </div>
+
+        <p style="color:#817b70;font-size:13px;line-height:1.8;">
+            Your WearVerse administrator account is used to manage
+            customers, orders and customer feedback.
+        </p>
+
+        <p style="margin-top:15px;font-size:13px;">
+            <strong>Account Type:</strong> Store Administrator
+        </p>
+
+        <p style="margin-top:10px;font-size:13px;">
+            <strong>Platform:</strong> WearVerse Admin Panel
+        </p>
+
+    </section>
+
+</main>
+</div>
+
+
+<script>
+
+// GET ADMIN INFORMATION
+
+let admin = JSON.parse(localStorage.getItem("currentAdmin")) || {
+    name: "WearVerse Admin",
+    email: "admin@store.com",
+    phone: "9876543210"
+};
+
+// DISPLAY ADMIN INFORMATION
+
+function displayProfile() {
+
+    document.getElementById("adminName").value = admin.name || "";
+    document.getElementById("adminEmail").value = admin.email || "";
+    document.getElementById("adminPhone").value = admin.phone || "";
+
+    document.getElementById("welcomeName").innerText =
+        "Welcome, " + (admin.name || "Admin") + "!";
+
+    document.getElementById("avatar").innerText =
+        (admin.name || "A").charAt(0).toUpperCase();
+    
+}
+
+// LOAD STATISTICS
+
+function loadStatistics() {
+
+    let orders = JSON.parse(localStorage.getItem("wearverseOrders")) || [];
+
+    let customers = new Set(
+        orders.map(order => order.customer.email)
+    );
+
+    document.getElementById("totalOrders").innerText = orders.length;
+    document.getElementById("totalCustomers").innerText = customers.size;
+
+}
+
+// ENABLE EDIT
+
+function enableEdit() {
+
+    document.getElementById("adminName").disabled = false;
+    document.getElementById("adminPhone").disabled = false;
+
+    document.getElementById("actions").style.display = "flex";
+    document.getElementById("message").innerText = "";
+
+}
+
+// CANCEL EDIT
+
+function cancelEdit() {
+
+    displayProfile();
+
+    document.getElementById("adminName").disabled = true;
+    document.getElementById("adminPhone").disabled = true;
+
+    document.getElementById("actions").style.display = "none";
+
+}
+
+// SAVE PROFILE
+
+document.getElementById("profileForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    admin.name = document.getElementById("adminName").value.trim();
+    admin.phone = document.getElementById("adminPhone").value.trim();
+
+    if (!admin.name) {
+        alert("Please enter your name.");
+        return;
+    }
+
+    if (!/^[6-9][0-9]{9}$/.test(admin.phone)) {
+        alert("Please enter a valid 10-digit phone number.");
+        return;
+    }
+
+    localStorage.setItem("currentAdmin", JSON.stringify(admin));
+
+    displayProfile();
+
+    document.getElementById("adminName").disabled = true;
+    document.getElementById("adminPhone").disabled = true;
+
+    document.getElementById("actions").style.display = "none";
+
+    document.getElementById("message").innerText =
+        "Profile updated successfully!";
+
+});
+
+// LOGOUT
+
+function logout() {
+
+    if (confirm("Are you sure you want to logout?")) {
+        localStorage.removeItem("currentAdmin");
+        window.location.href = "../index.html";
+    }
+
+}
+
+// INITIALIZE PAGE
+
+displayProfile();
+loadStatistics();
+
+</script>
+
+</body>
+</html>

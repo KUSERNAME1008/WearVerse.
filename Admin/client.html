@@ -1,0 +1,821 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client List | WearVerse Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    background: #f7f6f2;
+    color: #292720;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    background: #292720;
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.tagline {
+    color: #c29b71;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+    margin-bottom: 45px;
+}
+
+.menu-title {
+    color: #99958b;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin: 25px 0 12px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #d5d1c9;
+    padding: 13px 15px;
+    margin-bottom: 7px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #a27b52;
+    color: white;
+}
+
+.logout {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    right: 20px;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding: 30px 40px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+}
+
+.admin-label {
+    background: #eee7dd;
+    color: #87623e;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* INTRO */
+
+.intro {
+    background: linear-gradient(120deg, #39352e, #71604c);
+    color: white;
+    padding: 28px 30px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.intro p {
+    color: #e3d8c9;
+    font-size: 13px;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #eeeae3;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.stat-card p {
+    color: #888176;
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    margin-top: 9px;
+}
+
+/* TABLE SECTION */
+
+.content-card {
+    background: white;
+    border: 1px solid #eeeae3;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+}
+
+.search-box {
+    width: 280px;
+    max-width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e5e0d8;
+    border-radius: 7px;
+    outline: none;
+    background: #faf9f6;
+}
+
+.search-box:focus {
+    border-color: #a27b52;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th {
+    text-align: left;
+    padding: 15px 12px;
+    font-size: 12px;
+    color: #817b70;
+    background: #faf9f6;
+    font-weight: 600;
+}
+
+td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #eeeae3;
+    font-size: 13px;
+}
+
+.customer-name {
+    font-weight: 600;
+}
+
+.customer-email {
+    color: #888176;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background: #eee4d7;
+    color: #87623e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+}
+
+.customer-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status {
+    background: #e7f0e4;
+    color: #52764d;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.view-btn {
+    background: #a27b52;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.view-btn:hover {
+    background: #87623e;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: #888176;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    width: 550px;
+    max-width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 13px;
+    padding: 28px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.modal-header h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+.close-btn {
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.detail {
+    padding: 12px 0;
+    border-bottom: 1px solid #eeeae3;
+    font-size: 13px;
+}
+
+.detail strong {
+    display: inline-block;
+    width: 125px;
+}
+
+.order-heading {
+    font-family: 'Playfair Display', serif;
+    margin: 22px 0 10px;
+}
+
+.order-item {
+    background: #faf9f6;
+    padding: 12px;
+    margin-bottom: 9px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media(max-width: 850px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+        padding: 25px 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .logout {
+        position: static;
+        margin-top: 15px;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">WEARVERSE</div>
+    <div class="tagline">YOUR STYLE. YOUR WORLD.</div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <a href="profile.html">👤 &nbsp; Profile</a>
+    <a href="client.html" class="active">👥 &nbsp; Client List</a>
+    <a href="orderlist.html">📦 &nbsp; Order List</a>
+    <a href="feedback review list.html">⭐ &nbsp; Feedback & Reviews</a>
+
+    <div class="logout">
+        <a href="#" onclick="logout()">↪ &nbsp; Logout</a>
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <div class="topbar">
+        <h1>Client Management</h1>
+        <span class="admin-label">ADMIN PANEL</span>
+    </div>
+
+
+    <section class="intro">
+        <h2>Our Customers</h2>
+        <p>Manage and view all customers registered with WearVerse.</p>
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>Total Customers</p>
+            <h2 id="totalCustomers">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Orders</p>
+            <h2 id="totalOrders">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Registered Customers</p>
+            <h2 id="registeredCustomers">0</h2>
+        </div>
+
+    </section>
+
+
+    <!-- CUSTOMER TABLE -->
+
+    <section class="content-card">
+
+        <div class="section-heading">
+            <h2>Customer List</h2>
+
+            <input
+                type="text"
+                class="search-box"
+                id="searchInput"
+                placeholder="Search name, email or phone..."
+                oninput="displayCustomers()">
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>CUSTOMER</th>
+                        <th>PHONE</th>
+                        <th>ORDERS</th>
+                        <th>TOTAL SPENT</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody id="customerTable"></tbody>
+
+            </table>
+
+            <div class="empty" id="emptyMessage" style="display:none;">
+                No customers found.
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+</div>
+
+
+<!-- CUSTOMER DETAILS MODAL -->
+
+<div class="modal" id="customerModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Customer Details</h2>
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+
+        <div id="customerDetails"></div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// ADMIN LOGIN CHECK
+
+const currentAdmin = JSON.parse(localStorage.getItem("currentAdmin"));
+
+if (!currentAdmin) {
+    window.location.href = "loginpage.html";
+}
+
+
+// GET CUSTOMER DATA
+
+const users = JSON.parse(localStorage.getItem("users")) || [];
+const orders = JSON.parse(localStorage.getItem("wearverseOrders")) || [];
+
+
+// HELPER FUNCTION
+
+function safeText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+
+// BUILD CUSTOMER LIST
+
+function getCustomers() {
+
+    const customerMap = new Map();
+
+    // CUSTOMERS FROM REGISTRATION
+
+    users.forEach(user => {
+
+        const email = (user.email || "").toLowerCase();
+
+        if (!email) return;
+
+        customerMap.set(email, {
+            name: user.name || user.fullName || "Customer",
+            email: email,
+            phone: user.phone || user.mobile || user.phoneNumber || "Not provided",
+            orders: [],
+            registered: true
+        });
+
+    });
+
+
+    // CUSTOMERS FROM ORDERS
+
+    orders.forEach(order => {
+
+        const customer = order.customer || {};
+        const email = (customer.email || "").toLowerCase();
+
+        if (!email) return;
+
+        if (!customerMap.has(email)) {
+
+            customerMap.set(email, {
+                name: customer.name || "Customer",
+                email: email,
+                phone: customer.phone || "Not provided",
+                orders: [],
+                registered: false
+            });
+
+        }
+
+        const existing = customerMap.get(email);
+
+        existing.name = customer.name || existing.name;
+        existing.phone = customer.phone || existing.phone;
+        existing.orders.push(order);
+
+    });
+
+    return Array.from(customerMap.values());
+
+}
+
+
+// UPDATE STATISTICS
+
+function loadStatistics() {
+
+    const customers = getCustomers();
+
+    document.getElementById("totalCustomers").innerText =
+        customers.length;
+
+    document.getElementById("totalOrders").innerText =
+        orders.length;
+
+    document.getElementById("registeredCustomers").innerText =
+        customers.filter(customer => customer.registered).length;
+
+}
+
+
+// DISPLAY CUSTOMER TABLE
+
+function displayCustomers() {
+
+    const customers = getCustomers();
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const filtered = customers.filter(customer => {
+
+        return (
+            customer.name.toLowerCase().includes(search) ||
+            customer.email.toLowerCase().includes(search) ||
+            String(customer.phone).toLowerCase().includes(search)
+        );
+
+    });
+
+    const table = document.getElementById("customerTable");
+
+    table.innerHTML = "";
+
+    document.getElementById("emptyMessage").style.display =
+        filtered.length === 0 ? "block" : "none";
+
+
+    filtered.forEach(customer => {
+
+        const totalSpent = customer.orders.reduce(
+            (sum, order) => sum + Number(order.total || 0), 0
+        );
+
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>
+                <div class="customer-cell">
+                    <div class="avatar">
+                        ${safeText(customer.name.charAt(0).toUpperCase())}
+                    </div>
+
+                    <div>
+                        <div class="customer-name">
+                            ${safeText(customer.name)}
+                        </div>
+
+                        <div class="customer-email">
+                            ${safeText(customer.email)}
+                        </div>
+                    </div>
+                </div>
+            </td>
+
+            <td>${safeText(customer.phone)}</td>
+
+            <td>${customer.orders.length}</td>
+
+            <td>₹${totalSpent.toFixed(2)}</td>
+
+            <td>
+                <span class="status">
+                    ${customer.registered ? "Registered" : "Order Guest"}
+                </span>
+            </td>
+
+            <td>
+                <button class="view-btn"
+                    onclick="viewCustomer('${encodeURIComponent(customer.email)}')">
+                    View
+                </button>
+            </td>
+        `;
+
+        table.appendChild(row);
+
+    });
+
+}
+
+
+// VIEW CUSTOMER DETAILS
+
+function viewCustomer(encodedEmail) {
+
+    const email = decodeURIComponent(encodedEmail);
+
+    const customer = getCustomers().find(
+        item => item.email === email
+    );
+
+    if (!customer) return;
+
+    const totalSpent = customer.orders.reduce(
+        (sum, order) => sum + Number(order.total || 0), 0
+    );
+
+    let html = `
+        <div class="detail">
+            <strong>Name:</strong> ${safeText(customer.name)}
+        </div>
+
+        <div class="detail">
+            <strong>Email:</strong> ${safeText(customer.email)}
+        </div>
+
+        <div class="detail">
+            <strong>Phone:</strong> ${safeText(customer.phone)}
+        </div>
+
+        <div class="detail">
+            <strong>Registration:</strong>
+            ${customer.registered ? "Registered Account" : "Guest Checkout"}
+        </div>
+
+        <div class="detail">
+            <strong>Total Orders:</strong> ${customer.orders.length}
+        </div>
+
+        <div class="detail">
+            <strong>Total Spent:</strong> ₹${totalSpent.toFixed(2)}
+        </div>
+
+        <h3 class="order-heading">Order History</h3>
+    `;
+
+    if (customer.orders.length === 0) {
+
+        html += `<p style="font-size:13px;color:#888176;">
+            No orders placed yet.
+        </p>`;
+
+    } else {
+
+        customer.orders.forEach(order => {
+
+            html += `
+                <div class="order-item">
+
+                    <strong>Order ID:</strong>
+                    ${safeText(order.orderId || "N/A")}<br>
+
+                    <strong>Date:</strong>
+                    ${safeText(order.orderDate || "N/A")}<br>
+
+                    <strong>Amount:</strong>
+                    ₹${Number(order.total || 0).toFixed(2)}<br>
+
+                    <strong>Status:</strong>
+                    ${safeText(order.status || "Order Placed")}
+
+                </div>
+            `;
+
+        });
+
+    }
+
+    document.getElementById("customerDetails").innerHTML = html;
+
+    document.getElementById("customerModal").style.display = "flex";
+
+}
+
+
+// CLOSE MODAL
+
+function closeModal() {
+    document.getElementById("customerModal").style.display = "none";
+}
+
+document.getElementById("customerModal").addEventListener("click", function(e) {
+    if (e.target === this) {
+        closeModal();
+    }
+});
+
+
+// LOGOUT
+
+function logout() {
+
+    if (confirm("Are you sure you want to logout?")) {
+        localStorage.removeItem("currentAdmin");
+        window.location.href = "loginpage.html";
+    }
+
+}
+
+
+// INITIALIZE
+
+loadStatistics();
+displayCustomers();
+
+</script>
+
+</body>
+</html>
