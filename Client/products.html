@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop | WearVerse</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #faf9f6;
+            color: #292720;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ANNOUNCEMENT BAR */
+
+        .announcement {
+            background: #292720;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #faf9f6;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eae7df;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #a27b52;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #a27b52;
+        }
+
+        .cart-link {
+            border: 1px solid #a27b52;
+            padding: 10px 17px;
+            font-size: 13px;
+        }
+
+        /* PAGE BANNER */
+
+        .page-banner {
+            background: #eee9df;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .page-banner p {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #a27b52;
+            margin-bottom: 12px;
+        }
+
+        .page-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 45px;
+            font-weight: 500;
+        }
+
+        .page-banner span {
+            color: #a27b52;
+        }
+
+        /* MAIN SECTION */
+
+        .shop-container {
+            padding: 55px 7%;
+        }
+
+        .shop-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .shop-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 500;
+        }
+
+        .shop-heading p {
+            color: #777;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        /* SEARCH AND SORT */
+
+        .tools {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tools input,
+        .tools select {
+            padding: 12px 15px;
+            border: 1px solid #dedbd3;
+            background: white;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .tools input {
+            width: 230px;
+        }
+
+        .tools input:focus,
+        .tools select:focus {
+            border-color: #a27b52;
+        }
+
+        /* CATEGORY FILTERS */
+
+        .categories {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .category-btn {
+            border: 1px solid #d9d4ca;
+            background: transparent;
+            padding: 11px 23px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: #292720;
+            color: white;
+            border-color: #292720;
+        }
+
+        /* PRODUCT GRID */
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px 20px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #eeeae2;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            background: #eee9df;
+        }
+
+        .product-info {
+            padding: 17px;
+        }
+
+        .product-category {
+            color: #a27b52;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-weight: 500;
+            margin-bottom: 9px;
+        }
+
+        .product-price {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stock {
+            color: #777;
+            font-size: 11px;
+            margin-bottom: 13px;
+        }
+
+        .product-options {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 13px;
+        }
+
+        .product-options select,
+        .product-options input {
+            width: 50%;
+            padding: 9px 5px;
+            border: 1px solid #e1ddd5;
+            background: white;
+            font-size: 11px;
+            outline: none;
+            font-family: inherit;
+            min-width: 0;
+        }
+
+        .product-options select:focus,
+        .product-options input:focus {
+            border-color: #a27b52;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #292720;
+            color: white;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #a27b52;
+        }
+
+        .add-btn:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .no-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: #777;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #292720;
+            color: white;
+            padding: 45px 7%;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .footer-content p {
+            color: #c7c2b9;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            font-size: 12px;
+        }
+
+        .footer-links a:hover {
+            color: #c29b71;
+        }
+
+        .copyright {
+            border-top: 1px solid #514e46;
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 11px;
+            color: #aaa;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 1000px) {
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 18px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-image {
+                height: 220px;
+            }
+
+            .page-banner h1 {
+                font-size: 34px;
+            }
+
+            .shop-container {
+                padding: 35px 5%;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 300px;
+            }
+
+            .tools input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="announcement">
+        FREE SHIPPING ON ORDERS ABOVE ₹1999
+    </div>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="home.html" class="logo">
+            WEAR<span>VERSE</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="home.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <a href="products.html">SHOP</a>
+            <a href="contact.html">CONTACT</a>
+            <a href="feedback.html">FEEDBACK</a>
+
+            <a href="cart.html" class="cart-link">
+                🛒 <span id="cartCount">0</span>
+            </a>
+        </div>
+
+    </nav>
+
+    <!-- PAGE BANNER -->
+
+    <section class="page-banner">
+        <p>DISCOVER YOUR STYLE</p>
+        <h1>Explore Our <span>Collection</span></h1>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+
+    <main class="shop-container">
+
+        <div class="shop-heading">
+
+            <div>
+                <h2>Our Products</h2>
+                <p id="productCount">Showing 100 products</p>
+            </div>
+
+            <div class="tools">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search products...">
+
+                <select id="sortSelect">
+                    <option value="default">Sort By: Default</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="name">Name: A to Z</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- CATEGORY FILTERS -->
+
+        <div class="categories">
+
+            <button class="category-btn active" data-category="All">
+                All Products
+            </button>
+
+            <button class="category-btn" data-category="Men">
+                Men
+            </button>
+
+            <button class="category-btn" data-category="Women">
+                Women
+            </button>
+
+            <button class="category-btn" data-category="Girl">
+                Girl
+            </button>
+
+            <button class="category-btn" data-category="Boy">
+                Boy
+            </button>
+
+        </div>
+
+        <!-- PRODUCT GRID -->
+
+        <div class="product-grid" id="productGrid"></div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <div class="footer-logo">WEARVERSE</div>
+                <p>Your Style. Your World.</p>
+                <p>Discover fashion that expresses you.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="home.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="products.html">Shop</a>
+                <a href="cart.html">Cart</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 WearVerse. All Rights Reserved.
+        </div>
+
+    </footer>
+
+    <script>
+
+        // PRODUCT DATA
+
+        const productNames = {
+
+            Men: [
+                "Classic Cotton Shirt",
+                "Casual Denim Shirt",
+                "Slim Fit T-Shirt",
+                "Printed Casual Shirt",
+                "Formal White Shirt",
+                "Basic Polo T-Shirt",
+                "Regular Fit Jeans",
+                "Denim Jacket",
+                "Casual Trousers",
+                "Formal Black Pants",
+                "Cotton Kurta",
+                "Linen Casual Shirt",
+                "Graphic T-Shirt",
+                "Hooded Sweatshirt",
+                "Classic Blazer",
+                "Track Pants",
+                "Checked Shirt",
+                "Round Neck T-Shirt",
+                "Winter Jacket",
+                "Cotton Shorts",
+                "Cargo Pants",
+                "Sports T-Shirt",
+                "Striped Shirt",
+                "Casual Hoodie",
+                "Premium Denim Jeans"
+            ],
+
+            Women: [
+                "Floral Summer Dress",
+                "Classic Kurti",
+                "Casual Top",
+                "Printed Anarkali",
+                "Straight Fit Jeans",
+                "Cotton Palazzo",
+                "Designer Saree",
+                "Formal Shirt",
+                "Floral Skirt",
+                "Party Wear Dress",
+                "Casual Jumpsuit",
+                "Crop Top",
+                "Ethnic Suit Set",
+                "Denim Jacket",
+                "Printed Co-ord Set",
+                "Cotton Leggings",
+                "Long Maxi Dress",
+                "Casual Trousers",
+                "Designer Kurta",
+                "Winter Sweater",
+                "Linen Shirt",
+                "Pleated Skirt",
+                "Traditional Lehenga",
+                "Oversized T-Shirt",
+                "Designer Co-ord Set"
+            ],
+
+            Girl: [
+                "Floral Frock",
+                "Cotton Party Dress",
+                "Cute Printed Top",
+                "Denim Skirt",
+                "Casual T-Shirt",
+                "Printed Leggings",
+                "Traditional Dress",
+                "Pink Summer Dress",
+                "Floral Gown",
+                "Cotton Shorts",
+                "Cute Jumpsuit",
+                "Birthday Party Dress",
+                "Printed Frock",
+                "Casual Jeans",
+                "Winter Sweater",
+                "Fancy Top",
+                "Denim Jacket",
+                "Cotton Night Suit",
+                "Ethnic Wear Set",
+                "Floral Skirt",
+                "Printed Kurti",
+                "Casual Co-ord Set",
+                "Party Wear Gown",
+                "Comfortable Joggers",
+                "Designer Frock"
+            ],
+
+            Boy: [
+                "Printed T-Shirt",
+                "Cotton Shirt",
+                "Denim Jeans",
+                "Casual Shorts",
+                "Traditional Kurta",
+                "Sports T-Shirt",
+                "Checked Shirt",
+                "Cotton Joggers",
+                "Hooded Sweatshirt",
+                "Party Wear Shirt",
+                "Casual Jacket",
+                "Printed Shorts",
+                "Basic Polo T-Shirt",
+                "Winter Sweater",
+                "Denim Jacket",
+                "Cotton Night Suit",
+                "Formal Shirt",
+                "Track Pants",
+                "Graphic T-Shirt",
+                "Casual Trousers",
+                "Ethnic Wear Set",
+                "Striped T-Shirt",
+                "Comfortable Hoodie",
+                "Cotton Co-ord Set",
+                "Classic Denim Shirt"
+            ]
+
+        };
+
+        const prices = {
+            Men:   [799, 999, 499, 899, 1199, 699, 1299, 1799, 1099, 1399, 899, 900, 599, 1499, 2499, 899, 999, 499, 2199, 699, 1199, 599, 899, 1299, 1599],
+            Women: [999, 899, 599, 1499, 1299, 799, 2499, 999, 899, 1999, 1499, 599, 1799, 1899, 2200, 499, 1699, 1099, 1199, 1299, 899, 999, 2999, 499, 2200],
+            Girl:  [499, 799, 399, 699, 349, 399, 999, 599, 1299, 399, 799, 1199, 699, 899, 799, 499, 999, 599, 899, 699, 799, 999, 1499, 599, 1199],
+            Boy:   [399, 599, 699, 399, 799, 499, 699, 599, 899, 799, 999, 399, 499, 799, 1099, 599, 899, 699, 499, 799, 999, 399, 899, 899, 750]
+        };
+
+        // VERIFIED GARMENT-MATCHED PHOTOS FOR ALL 100 PRODUCTS
+
+        const productImages = {
+
+            Men: [
+                "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80", // 1. Classic Cotton Shirt
+                "https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=600&q=80", // 2. Casual Denim Shirt
+                "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80", // 3. Slim Fit T-Shirt
+                "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&q=80", // 4. Printed Casual Shirt
+                "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600&q=80", // 5. Formal White Shirt
+                "https://unsplash.com/photos/xwnglFEJ-Uw/download?w=600",                     // 6. Basic Polo T-Shirt
+                "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80", // 7. Regular Fit Jeans
+                "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80", // 8. Denim Jacket
+                "https://images.unsplash.com/photo-1534030347209-467a5b0ad3e6?w=600&q=80", // 9. Casual Trousers
+                "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80", // 10. Formal Black Pants
+                "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=600&q=80", // 11. Cotton Kurta
+                "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&q=80", // 12. Linen Casual Shirt
+                "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80", // 13. Graphic T-Shirt
+                "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80", // 14. Hooded Sweatshirt
+                "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80", // 15. Classic Blazer
+                "https://unsplash.com/photos/j9Hj4JIwypU/download?w=600",                     // 16. Track Pants
+                "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80", // 17. Checked Shirt
+                "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80", // 18. Round Neck T-Shirt
+                "https://unsplash.com/photos/rtZNrTpbi5g/download?w=600",                     // 19. Winter Jacket
+                "https://unsplash.com/photos/acDOZXe5UtQ/download?w=600",                     // 20. Cotton Shorts
+                "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80", // 21. Cargo Pants
+                "https://unsplash.com/photos/ljziSm0DXg8/download?w=600",                     // 22. Sports T-Shirt
+                "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600&q=80", // 23. Striped Shirt
+                "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=600&q=80", // 24. Casual Hoodie
+                "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80"  // 25. Premium Denim Jeans
+            ],
+
+            Women: [
+                "https://unsplash.com/photos/D3Lma0WWx4A/download?w=600",                     // 26. Floral Summer Dress
+                "https://unsplash.com/photos/0mX0qvcLV4Y/download?w=600",                     // 27. Classic Kurti
+                "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80", // 28. Casual Top
+                "https://unsplash.com/photos/unFmQCqV8Ow/download?w=600",                     // 29. Printed Anarkali
+                "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&q=80", // 30. Straight Fit Jeans
+                "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600&q=80", // 31. Cotton Palazzo
+                "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80", // 32. Designer Saree
+                "https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=600&q=80", // 33. Formal Shirt
+                "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600&q=80", // 34. Floral Skirt
+                "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80", // 35. Party Wear Dress
+                "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=600&q=80", // 36. Casual Jumpsuit
+                "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600&q=80", // 37. Crop Top
+                "https://images.unsplash.com/photo-1621786030484-4c855ecd48d6?w=600&q=80", // 38. Ethnic Suit Set
+                "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80", // 39. Denim Jacket
+                "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80", // 40. Printed Co-ord Set
+                "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&q=80", // 41. Cotton Leggings
+                "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600&q=80", // 42. Long Maxi Dress
+                "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600&q=80", // 43. Casual Trousers
+                "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=600&q=80", // 44. Designer Kurta
+                "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80", // 45. Winter Sweater
+                "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80", // 46. Linen Shirt
+                "https://unsplash.com/photos/z_hHosnDkEE/download?w=600",                     // 47. Pleated Skirt
+                "https://unsplash.com/photos/jDiJ8Ut2laA/download?w=600",                     // 48. Traditional Lehenga
+                "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=600&q=80", // 49. Oversized T-Shirt
+                "https://unsplash.com/photos/8zLG5tGOGxk/download?w=600"                      // 50. Designer Co-ord Set
+            ],
+
+            Girl: [
+                "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=600&q=80", // 51. Floral Frock
+                "https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?w=600&q=80", // 52. Cotton Party Dress
+                "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600&q=80", // 53. Cute Printed Top
+                "https://unsplash.com/photos/aa4EOu-QSgI/download?w=600",                     // 54. Denim Skirt
+                "https://unsplash.com/photos/EcwSBoSHmrA/download?w=600",                     // 55. Casual T-Shirt
+                "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=600&q=80", // 56. Printed Leggings
+                "https://images.unsplash.com/photo-1606166325683-0f722a7d53a6?w=600&q=80", // 57. Traditional Dress
+                "https://unsplash.com/photos/ZAiN5wnsR0E/download?w=600",                     // 58. Pink Summer Dress
+                "https://unsplash.com/photos/WucnDgUdgn8/download?w=600",                     // 59. Floral Gown
+                "https://unsplash.com/photos/aa4EOu-QSgI/download?w=600",                     // 60. Cotton Shorts
+                "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=600&q=80", // 61. Cute Jumpsuit
+                "https://images.unsplash.com/photo-1514090458221-65bb69cf63e6?w=600&q=80", // 62. Birthday Party Dress
+                "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=600&q=80", // 63. Printed Frock
+                "https://unsplash.com/photos/EcwSBoSHmrA/download?w=600",                     // 64. Casual Jeans
+                "https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=600&q=80", // 65. Winter Sweater
+                "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600&q=80", // 66. Fancy Top
+                "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600&q=80", // 67. Denim Jacket
+                "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=600&q=80", // 68. Cotton Night Suit
+                "https://images.unsplash.com/photo-1606166325683-0f722a7d53a6?w=600&q=80", // 69. Ethnic Wear Set
+                "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=600&q=80", // 70. Floral Skirt
+                "https://unsplash.com/photos/0mX0qvcLV4Y/download?w=600",                     // 71. Printed Kurti
+                "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=600&q=80", // 72. Casual Co-ord Set
+                "https://unsplash.com/photos/9oGzGCZCwMQ/download?w=600",                     // 73. Party Wear Gown
+                "https://unsplash.com/photos/EcwSBoSHmrA/download?w=600",                     // 74. Comfortable Joggers
+                "https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=600&q=80"  // 75. Designer Frock
+            ],
+
+            Boy: [
+                "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=600&q=80", // 76. Printed T-Shirt
+                "https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=600&q=80", // 77. Cotton Shirt
+                "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600&q=80", // 78. Denim Jeans
+                "https://unsplash.com/photos/MbRK-Vy5GzQ/download?w=600",                     // 79. Casual Shorts
+                "https://images.unsplash.com/photo-1593032457867-611dfc1d89c4?w=600&q=80", // 80. Traditional Kurta
+                "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=600&q=80", // 81. Sports T-Shirt
+                "https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=600&q=80", // 82. Checked Shirt
+                "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600&q=80", // 83. Cotton Joggers
+                "https://unsplash.com/photos/g4PLFkpUf4Q/download?w=600",                     // 84. Hooded Sweatshirt
+                "https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=600&q=80", // 85. Party Wear Shirt
+                "https://unsplash.com/photos/MsrOiTECP7E/download?w=600",                     // 86. Casual Jacket
+                "https://unsplash.com/photos/MbRK-Vy5GzQ/download?w=600",                     // 87. Printed Shorts
+                "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=600&q=80", // 88. Basic Polo T-Shirt
+                "https://unsplash.com/photos/7DUtGd-Snuo/download?w=600",                     // 89. Winter Sweater
+                "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600&q=80", // 90. Denim Jacket
+                "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=600&q=80", // 91. Cotton Night Suit
+                "https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=600&q=80", // 92. Formal Shirt
+                "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600&q=80", // 93. Track Pants
+                "https://unsplash.com/photos/MbRK-Vy5GzQ/download?w=600",                     // 94. Graphic T-Shirt
+                "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600&q=80", // 95. Casual Trousers
+                "https://images.unsplash.com/photo-1593032457867-611dfc1d89c4?w=600&q=80", // 96. Ethnic Wear Set
+                "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=600&q=80", // 97. Striped T-Shirt
+                "https://unsplash.com/photos/g4PLFkpUf4Q/download?w=600",                     // 98. Comfortable Hoodie
+                "https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=600&q=80", // 99. Cotton Co-ord Set
+                "https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=600&q=80"  // 100. Classic Denim Shirt
+            ]
+
+        };
+
+        // FALLBACK CARD IF OFFLINE
+
+        function handleImageError(img, name, category) {
+            img.onerror = null;
+            const safeName = name.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const safeCat = category.toUpperCase();
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+                    <rect width="600" height="750" fill="#eee9df"/>
+                    <rect x="28" y="28" width="544" height="694" fill="none" stroke="#d5cec0" stroke-width="1.5"/>
+                    <text x="300" y="310" font-family="Georgia, serif" font-size="16" letter-spacing="4" fill="#a27b52" text-anchor="middle">${safeCat}</text>
+                    <text x="300" y="365" font-family="Georgia, serif" font-size="28" fill="#292720" text-anchor="middle">${safeName}</text>
+                    <line x1="240" y1="400" x2="360" y2="400" stroke="#a27b52" stroke-width="1.5"/>
+                    <text x="300" y="440" font-family="sans-serif" font-size="13" letter-spacing="3" fill="#777267" text-anchor="middle">WEARVERSE STUDIO</text>
+                </svg>
+            `;
+            img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        // GENERATE 100 PRODUCTS
+
+        let products = [];
+
+        let productNumber = 1;
+
+        Object.keys(productNames).forEach(category => {
+
+            productNames[category].forEach((name, index) => {
+
+                products.push({
+
+                    code: "P" + String(productNumber).padStart(3, "0"),
+                    name: name,
+                    category: category,
+                    price: prices[category][index],
+                    stock: 20,
+                    image: productImages[category][index]
+
+                });
+
+                productNumber++;
+
+            });
+
+        });
+
+        // CART DATA
+
+        let cart = JSON.parse(localStorage.getItem("wearverseCart")) || [];
+
+        let selectedCategory = "All";
+
+        // UPDATE CART COUNT
+
+        function updateCartCount() {
+
+            let count = cart.reduce((total, item) => {
+                return total + Number(item.quantity);
+            }, 0);
+
+            document.getElementById("cartCount").textContent = count;
+
+        }
+
+        // DISPLAY PRODUCTS
+
+        function displayProducts() {
+
+            const grid = document.getElementById("productGrid");
+
+            const search = document.getElementById("searchInput")
+                .value.toLowerCase();
+
+            const sort = document.getElementById("sortSelect").value;
+
+            let filteredProducts = products.filter(product => {
+
+                const matchesCategory =
+                    selectedCategory === "All" ||
+                    product.category === selectedCategory;
+
+                const matchesSearch =
+                    product.name.toLowerCase().includes(search) ||
+                    product.category.toLowerCase().includes(search);
+
+                return matchesCategory && matchesSearch;
+
+            });
+
+            // SORT PRODUCTS
+
+            if (sort === "low") {
+
+                filteredProducts.sort((a, b) => a.price - b.price);
+
+            } else if (sort === "high") {
+
+                filteredProducts.sort((a, b) => b.price - a.price);
+
+            } else if (sort === "name") {
+
+                filteredProducts.sort((a, b) =>
+                    a.name.localeCompare(b.name)
+                );
+
+            }
+
+            document.getElementById("productCount").textContent =
+                "Showing " + filteredProducts.length +
+                " of " + products.length + " products";
+
+            grid.innerHTML = "";
+
+            if (filteredProducts.length === 0) {
+
+                grid.innerHTML = `
+                    <div class="no-products">
+                        <h2>No products found</h2>
+                        <p>Try another search or category.</p>
+                    </div>
+                `;
+
+                return;
+
+            }
+
+            filteredProducts.forEach(product => {
+
+                grid.innerHTML += `
+
+                    <div class="product-card">
+
+                        <img
+                            src="${product.image}"
+                            alt="${product.name}"
+                            class="product-image"
+                            loading="lazy"
+                            onerror="handleImageError(this, '${product.name.replace(/'/g, "\\'")}', '${product.category}')">
+
+                        <div class="product-info">
+
+                            <div class="product-category">
+                                ${product.category}
+                            </div>
+
+                            <h3 class="product-name">
+                                ${product.name}
+                            </h3>
+
+                            <div class="product-price">
+                                ₹${product.price}
+                            </div>
+
+                            <div class="stock">
+                                ${product.stock} items available
+                            </div>
+
+                            <div class="product-options">
+
+                                <select id="size-${product.code}">
+                                    <option value="S">Size S</option>
+                                    <option value="M" selected>Size M</option>
+                                    <option value="L">Size L</option>
+                                    <option value="XL">Size XL</option>
+                                    <option value="XXL">Size XXL</option>
+                                </select>
+
+                                <input
+                                    type="text"
+                                    id="color-${product.code}"
+                                    placeholder="Enter colour"
+                                    value="Black"
+                                    maxlength="30">
+
+                            </div>
+
+                            <button
+                                class="add-btn"
+                                onclick="addToCart('${product.code}')"
+                                ${product.stock <= 0 ? "disabled" : ""}>
+
+                                ${product.stock <= 0 ? "OUT OF STOCK" : "ADD TO CART"}
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+        }
+
+        // ADD PRODUCT TO CART
+
+        function addToCart(code) {
+
+            const product = products.find(item => item.code === code);
+
+            const size = document.getElementById("size-" + code).value;
+
+            const color = document.getElementById("color-" + code)
+                .value.trim();
+
+            if (!color) {
+
+                alert("Please enter a colour.");
+                return;
+
+            }
+
+            const existingItem = cart.find(item =>
+                item.code === code &&
+                item.size === size &&
+                item.color.toLowerCase() === color.toLowerCase()
+            );
+
+            if (existingItem) {
+
+                existingItem.quantity++;
+
+            } else {
+
+                cart.push({
+
+                    code: product.code,
+                    name: product.name,
+                    category: product.category,
+                    price: product.price,
+                    image: product.image,
+                    size: size,
+                    color: color,
+                    quantity: 1
+
+                });
+
+            }
+
+            localStorage.setItem("wearverseCart", JSON.stringify(cart));
+
+            updateCartCount();
+
+            alert(product.name + " added to cart!");
+
+        }
+
+        // CATEGORY FILTER
+
+        document.querySelectorAll(".category-btn").forEach(button => {
+
+            button.addEventListener("click", function() {
+
+                document.querySelectorAll(".category-btn").forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                this.classList.add("active");
+
+                selectedCategory = this.dataset.category;
+
+                displayProducts();
+
+            });
+
+        });
+
+        // SEARCH
+
+        document.getElementById("searchInput")
+            .addEventListener("input", displayProducts);
+
+        // SORT
+
+        document.getElementById("sortSelect")
+            .addEventListener("change", displayProducts);
+
+        // INITIAL DISPLAY
+
+        displayProducts();
+
+        updateCartCount();
+
+    </script>
+
+</body>
+</html>

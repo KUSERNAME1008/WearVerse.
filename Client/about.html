@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | WearVerse</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        body {
+            margin: 0;
+            background-color: #faf9f6;
+            color: #292720;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* ANNOUNCEMENT */
+
+        .announcement {
+            background: #25231f;
+            color: white;
+            text-align: center;
+            padding: 9px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #faf9f6;
+            padding: 18px 0;
+            border-bottom: 1px solid #e9e5df;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #292720;
+        }
+
+        .brand span {
+            color: #a27b52;
+        }
+
+        .navbar-nav .nav-link {
+            color: #292720 !important;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 12px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #a27b52 !important;
+        }
+
+        /* PAGE BANNER */
+
+        .page-banner {
+            background:
+                linear-gradient(rgba(20,20,20,0.55),
+                rgba(20,20,20,0.55)),
+                url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600")
+                center/cover;
+
+            height: 330px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .page-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 55px;
+            font-weight: bold;
+        }
+
+        .page-banner p {
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        /* COMMON SECTION */
+
+        .section {
+            padding: 75px 0;
+        }
+
+        .section-label {
+            color: #a27b52;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 22px;
+        }
+
+        .section-text {
+            color: #716b62;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* OUR STORY */
+
+        .story-image {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+        }
+
+        /* MISSION AND VISION */
+
+        .info-card {
+            background: #eee9e1;
+            padding: 40px 30px;
+            height: 100%;
+            text-align: center;
+        }
+
+        .info-icon {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin-bottom: 18px;
+        }
+
+        .info-card p {
+            color: #716b62;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* WHY CHOOSE US */
+
+        .choose-card {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .choose-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .choose-card h5 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .choose-card p {
+            color: #777168;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* CATEGORY STRIP */
+
+        .category-strip {
+            background: #ded3c5;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .category-strip h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            background: #292720;
+            color: white;
+            padding: 14px 30px;
+            margin-top: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .shop-btn:hover {
+            background: #a27b52;
+            color: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #24231f;
+            color: white;
+            padding: 45px 0 20px;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            letter-spacing: 2px;
+        }
+
+        .footer-brand span {
+            color: #c29b71;
+        }
+
+        footer h6 {
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        footer p, footer a {
+            color: #c6c1b8;
+            font-size: 13px;
+            line-height: 2;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #49463f;
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 30px;
+            font-size: 11px;
+            color: #aaa49a;
+        }
+
+        @media(max-width: 768px) {
+
+            .page-banner h1 {
+                font-size: 40px;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .story-image {
+                height: 300px;
+                margin-top: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="announcement">
+        DISCOVER YOUR STYLE | WELCOME TO WEARVERSE
+    </div>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar navbar-expand-lg">
+
+        <div class="container">
+
+            <a class="navbar-brand brand" href="home.html">
+                WEAR<span>VERSE</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">HOME</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">ABOUT</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">SHOP</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">CONTACT</a>
+                    </li>
+                    <LI>
+                        <a class="nav-link" href="feedback.html">FEEDBACK</a>
+                    </LI>
+
+                </ul>
+
+                <a href="cart.html" class="text-dark fs-5">🛒</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE BANNER -->
+
+    <section class="page-banner">
+
+        <div>
+
+            <p>GET TO KNOW US</p>
+
+            <h1>About WearVerse</h1>
+
+            <p>YOUR STYLE. YOUR WORLD.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR STORY -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-md-6">
+
+                    <div class="section-label">OUR STORY</div>
+
+                    <h2 class="section-title">
+                        More Than Fashion,<br>
+                        It's Your Identity.
+                    </h2>
+
+                    <p class="section-text">
+
+                        Welcome to WearVerse, your destination for
+                        discovering fashion that reflects your
+                        personality and lifestyle.
+
+                    </p>
+
+                    <p class="section-text">
+
+                        We believe that clothing is more than just
+                        something you wear. It is a way to express
+                        yourself, celebrate individuality and feel
+                        confident in every moment.
+
+                    </p>
+
+                    <p class="section-text">
+
+                        From everyday essentials to stylish outfits,
+                        WearVerse brings together clothing collections
+                        for men, women, baby girls and baby boys.
+
+                    </p>
+
+                    <p class="section-text">
+
+                        Our goal is to make online shopping convenient,
+                        enjoyable and accessible for everyone.
+
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=900"
+                        class="story-image"
+                        alt="WearVerse fashion collection">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MISSION AND VISION -->
+
+    <section class="section pt-0">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <div class="info-card">
+
+                        <div class="info-icon">🎯</div>
+
+                        <h3>Our Mission</h3>
+
+                        <p>
+
+                            Our mission is to provide a convenient
+                            and enjoyable online shopping experience
+                            by offering a variety of fashionable
+                            clothing choices for every member of
+                            the family.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <div class="info-card">
+
+                        <div class="info-icon">🌍</div>
+
+                        <h3>Our Vision</h3>
+
+                        <p>
+
+                            Our vision is to create a trusted fashion
+                            destination where people can explore
+                            their personal style and find clothing
+                            that makes them feel confident.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+
+    <section class="section pt-0">
+
+        <div class="container">
+
+            <div class="section-label text-center">
+                THE WEARVERSE DIFFERENCE
+            </div>
+
+            <h2 class="section-title text-center">
+                Why Choose Us?
+            </h2>
+
+            <p class="section-text text-center mb-5">
+                We make your shopping experience simple and enjoyable.
+            </p>
+
+            <div class="row g-4">
+
+                <div class="col-6 col-md-3">
+
+                    <div class="choose-card">
+
+                        <div class="icon">👕</div>
+
+                        <h5>Variety of Styles</h5>
+
+                        <p>
+                            Explore clothing collections for
+                            different styles and occasions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-md-3">
+
+                    <div class="choose-card">
+
+                        <div class="icon">🛍️</div>
+
+                        <h5>Easy Shopping</h5>
+
+                        <p>
+                            Browse and explore products through
+                            a convenient online store.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-md-3">
+
+                    <div class="choose-card">
+
+                        <div class="icon">💳</div>
+
+                        <h5>Multiple Payment Options</h5>
+
+                        <p>
+                            Choose from the payment options
+                            provided during checkout.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-6 col-md-3">
+
+                    <div class="choose-card">
+
+                        <div class="icon">❤️</div>
+
+                        <h5>Customer Focus</h5>
+
+                        <p>
+                            We aim to make every shopping
+                            experience simple and pleasant.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SHOPPING BANNER -->
+
+    <section class="category-strip">
+
+        <div class="container">
+
+            <h2>Find Your Style. Make It Yours.</h2>
+
+            <p>
+                Explore the WearVerse collection and discover
+                something that feels like you.
+            </p>
+
+            <a href="products.html" class="shop-btn">
+                EXPLORE OUR COLLECTION →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <div class="footer-brand">
+                        WEAR<span>VERSE</span>
+                    </div>
+
+                    <p>
+                        Your style. Your world. Discover fashion
+                        that celebrates your individuality.
+                    </p>
+
+                </div>
+
+
+                <div class="col-6 col-md-2">
+
+                    <h6>QUICK LINKS</h6>
+
+                    <p><a href="home.html">Home</a></p>
+
+                    <p><a href="about.html">About Us</a></p>
+
+                    <p><a href="products.html">Shop</a></p>
+
+                    <p><a href="contact.html">Contact</a></p>
+
+                </div>
+
+
+                <div class="col-6 col-md-3">
+
+                    <h6>CATEGORIES</h6>
+
+                    <p><a href="products.html?category=Men">Men</a></p>
+
+                    <p><a href="products.html?category=Women">Women</a></p>
+
+                    <p><a href="products.html?category=Baby%20Girl">Baby Girl</a></p>
+
+                    <p><a href="products.html?category=Baby%20Boy">Baby Boy</a></p>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <h6>CONTACT</h6>
+
+                    <p>support@wearverse.com</p>
+
+                    <p>Online Shopping Store</p>
+
+                    <p>India</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                © 2026 WearVerse. All Rights Reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | WearVerse</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #faf9f6;
+            color: #292720;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ANNOUNCEMENT BAR */
+
+        .announcement {
+            background: #292720;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #faf9f6;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eae7df;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #a27b52;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #a27b52;
+        }
+
+        .cart-link {
+            border: 1px solid #a27b52;
+            padding: 10px 17px;
+        }
+
+        /* PAGE BANNER */
+
+        .page-banner {
+            background: #eee9df;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .page-banner p {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #a27b52;
+            margin-bottom: 12px;
+        }
+
+        .page-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 44px;
+            font-weight: 500;
+        }
+
+        .page-banner h1 span {
+            color: #a27b52;
+        }
+
+        /* CHECKOUT CONTAINER */
+
+        .checkout-container {
+            padding: 55px 7%;
+        }
+
+        .checkout-heading {
+            margin-bottom: 30px;
+        }
+
+        .checkout-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 500;
+        }
+
+        .checkout-heading p {
+            color: #777;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* FORM BOX */
+
+        .form-box {
+            background: white;
+            border: 1px solid #eeeae2;
+            padding: 30px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dedbd3;
+            background: #fff;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .form-group textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #a27b52;
+        }
+
+        .form-divider {
+            border: none;
+            border-top: 1px solid #eae7df;
+            margin: 30px 0;
+        }
+
+        /* PAYMENT METHODS */
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .payment-option {
+            border: 1px solid #dedbd3;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: #a27b52;
+            background: #faf9f6;
+        }
+
+        .payment-option input {
+            accent-color: #a27b52;
+        }
+
+        .payment-option strong {
+            font-size: 13px;
+        }
+
+        .payment-option small {
+            display: block;
+            color: #777;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        /* ORDER SUMMARY */
+
+        .summary-box {
+            background: white;
+            border: 1px solid #eeeae2;
+            padding: 25px;
+            position: sticky;
+            top: 110px;
+        }
+
+        .summary-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
+
+        .summary-product {
+            display: flex;
+            gap: 13px;
+            margin-bottom: 18px;
+            align-items: center;
+        }
+
+        .summary-product img {
+            width: 65px;
+            height: 75px;
+            object-fit: cover;
+            background: #eee9df;
+        }
+
+        .summary-product-info {
+            flex: 1;
+        }
+
+        .summary-product-info h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .summary-product-info p {
+            font-size: 11px;
+            color: #777;
+            margin-bottom: 3px;
+        }
+
+        .summary-product-price {
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .summary-divider {
+            border: none;
+            border-top: 1px solid #eae7df;
+            margin: 20px 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .summary-row strong {
+            color: #292720;
+        }
+
+        .total-row {
+            font-size: 16px;
+            font-weight: bold;
+            color: #292720;
+        }
+
+        .total-row strong {
+            font-size: 20px;
+            color: #a27b52;
+        }
+
+        /* PLACE ORDER BUTTON */
+
+        .place-order-btn {
+            width: 100%;
+            padding: 16px;
+            background: #292720;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .place-order-btn:hover {
+            background: #a27b52;
+        }
+
+        .back-cart {
+            display: block;
+            text-align: center;
+            color: #a27b52;
+            font-size: 12px;
+            margin-top: 18px;
+        }
+
+        .secure-note {
+            background: #f5f2eb;
+            padding: 14px;
+            font-size: 11px;
+            color: #777;
+            line-height: 1.7;
+            margin-top: 20px;
+        }
+
+        /* EMPTY CART */
+
+        .empty-checkout {
+            background: white;
+            border: 1px solid #eeeae2;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-checkout h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 12px;
+        }
+
+        .empty-checkout p {
+            color: #777;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .empty-checkout a {
+            display: inline-block;
+            padding: 13px 25px;
+            background: #292720;
+            color: white;
+            font-size: 12px;
+        }
+
+        /* SUCCESS MESSAGE */
+
+        .success-box {
+            background: white;
+            border: 1px solid #eeeae2;
+            padding: 55px 25px;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 50px;
+            margin-bottom: 18px;
+        }
+
+        .success-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .success-box p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .success-box a {
+            display: inline-block;
+            padding: 14px 25px;
+            background: #292720;
+            color: white;
+            font-size: 12px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #292720;
+            color: white;
+            padding: 45px 7%;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .footer-content p {
+            color: #c7c2b9;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            font-size: 12px;
+        }
+
+        .footer-links a:hover {
+            color: #c29b71;
+        }
+
+        .copyright {
+            border-top: 1px solid #514e46;
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 11px;
+            color: #aaa;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-box {
+                position: static;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 18px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .checkout-container {
+                padding: 35px 5%;
+            }
+
+            .form-box {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .page-banner h1 {
+                font-size: 34px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="announcement">
+        FREE SHIPPING ON ORDERS ABOVE ₹1999
+    </div>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="home.html" class="logo">
+            WEAR<span>VERSE</span>
+        </a>
+
+        <div class="nav-links">
+
+            <a href="home.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <a href="products.html">SHOP</a>
+            <a href="contact.html">CONTACT</a>
+
+            <a href="cart.html" class="cart-link">
+                🛒 <span id="cartCount">0</span>
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- PAGE BANNER -->
+
+    <section class="page-banner">
+
+        <p>ALMOST YOURS</p>
+
+        <h1>Secure <span>Checkout</span></h1>
+
+    </section>
+
+    <!-- CHECKOUT SECTION -->
+
+    <main class="checkout-container">
+
+        <div class="checkout-heading">
+
+            <h2>Complete Your Order</h2>
+
+            <p>Enter your details to complete your WearVerse order.</p>
+
+        </div>
+
+        <div id="checkoutContent"></div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+
+                <div class="footer-logo">WEARVERSE</div>
+
+                <p>Your Style. Your World.</p>
+
+                <p>Discover fashion that expresses you.</p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <a href="home.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="products.html">Shop</a>
+                <a href="cart.html">Cart</a>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 WearVerse. All Rights Reserved.
+        </div>
+
+    </footer>
+
+    <script>
+
+        // GET CART DATA
+
+        let cart = JSON.parse(localStorage.getItem("wearverseCart")) || [];
+
+        // GET LOGGED-IN USER
+
+        let currentUser = JSON.parse(localStorage.getItem("currentUser")) || {};
+
+        // ORDER TOTALS
+
+        let subtotal = 0;
+        let gst = 0;
+        let total = 0;
+
+        // UPDATE CART COUNT
+
+        function updateCartCount() {
+
+            let count = cart.reduce((sum, item) => {
+                return sum + Number(item.quantity);
+            }, 0);
+
+            document.getElementById("cartCount").textContent = count;
+
+        }
+
+        // FORMAT PRICE
+
+        function formatPrice(amount) {
+
+            return "₹" + amount.toLocaleString("en-IN", {
+                maximumFractionDigits: 2
+            });
+
+        }
+
+        // DISPLAY CHECKOUT
+
+        function displayCheckout() {
+
+            const content = document.getElementById("checkoutContent");
+
+            updateCartCount();
+
+            if (cart.length === 0) {
+
+                content.innerHTML = `
+
+                    <div class="empty-checkout">
+
+                        <h2>Your Cart is Empty</h2>
+
+                        <p>Please add products before proceeding to checkout.</p>
+
+                        <a href="products.html">EXPLORE PRODUCTS</a>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+            // CALCULATE TOTALS
+
+            subtotal = cart.reduce((sum, item) => {
+
+                return sum + Number(item.price) * Number(item.quantity);
+
+            }, 0);
+
+            gst = subtotal * 0.18;
+
+            total = subtotal + gst;
+
+            // GENERATE PRODUCT SUMMARY
+
+            let productHTML = "";
+
+            cart.forEach(item => {
+
+                productHTML += `
+
+                    <div class="summary-product">
+
+                        <img src="${item.image}" alt="${item.name}">
+
+                        <div class="summary-product-info">
+
+                            <h4>${item.name}</h4>
+
+                            <p>Size: ${item.size}</p>
+
+                            <p>Colour: ${item.color}</p>
+
+                            <p>Quantity: ${item.quantity}</p>
+
+                        </div>
+
+                        <div class="summary-product-price">
+
+                            ${formatPrice(Number(item.price) * Number(item.quantity))}
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+            // CHECKOUT PAGE HTML
+
+            content.innerHTML = `
+
+                <div class="checkout-layout">
+
+                    <!-- CUSTOMER FORM -->
+
+                    <div class="form-box">
+
+                        <form id="checkoutForm">
+
+                            <h2 class="section-title">
+                                Customer Information
+                            </h2>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label>Full Name *</label>
+
+                                    <input
+                                        type="text"
+                                        id="fullName"
+                                        placeholder="Enter your full name"
+                                        value="${currentUser.name || ""}"
+                                        required
+                                        minlength="3">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>Phone Number *</label>
+
+                                    <input
+                                        type="tel"
+                                        id="phone"
+                                        placeholder="10-digit mobile number"
+                                        pattern="[6-9][0-9]{9}"
+                                        maxlength="10"
+                                        required>
+
+                                </div>
+
+                                <div class="form-group full">
+
+                                    <label>Email Address *</label>
+
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        placeholder="Enter your email address"
+                                        value="${currentUser.email || ""}"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+                            <hr class="form-divider">
+
+                            <h2 class="section-title">
+                                Delivery Address
+                            </h2>
+
+                            <div class="form-grid">
+
+                                <div class="form-group full">
+
+                                    <label>Address *</label>
+
+                                    <textarea
+                                        id="address"
+                                        placeholder="House number, street, area"
+                                        required
+                                        minlength="5"></textarea>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>City *</label>
+
+                                    <input
+                                        type="text"
+                                        id="city"
+                                        placeholder="Enter city"
+                                        required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>State *</label>
+
+                                    <input
+                                        type="text"
+                                        id="state"
+                                        placeholder="Enter state"
+                                        required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>PIN Code *</label>
+
+                                    <input
+                                        type="text"
+                                        id="pincode"
+                                        placeholder="6-digit PIN code"
+                                        pattern="[0-9]{6}"
+                                        maxlength="6"
+                                        required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label>Country</label>
+
+                                    <input
+                                        type="text"
+                                        value="India"
+                                        readonly>
+
+                                </div>
+
+                            </div>
+
+                            <hr class="form-divider">
+
+                            <h2 class="section-title">
+                                Payment Method
+                            </h2>
+
+                            <div class="payment-options">
+
+                                <label class="payment-option">
+
+                                    <input
+                                        type="radio"
+                                        name="payment"
+                                        value="Cash on Delivery"
+                                        checked>
+
+                                    <span>
+
+                                        <strong>Cash on Delivery</strong>
+
+                                        <small>Pay when your order arrives.</small>
+
+                                    </span>
+
+                                </label>
+
+                                <label class="payment-option">
+
+                                    <input
+                                        type="radio"
+                                        name="payment"
+                                        value="UPI (Demo)">
+
+                                    <span>
+
+                                        <strong>UPI Payment (Demo)</strong>
+
+                                        <small>Demonstration option only. No real payment.</small>
+
+                                    </span>
+
+                                </label>
+
+                                <label class="payment-option">
+
+                                    <input
+                                        type="radio"
+                                        name="payment"
+                                        value="Card (Demo)">
+
+                                    <span>
+
+                                        <strong>Debit / Credit Card (Demo)</strong>
+
+                                        <small>Demonstration option only. No real card details required.</small>
+
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="place-order-btn">
+
+                                PLACE ORDER
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <!-- ORDER SUMMARY -->
+
+                    <div class="summary-box">
+
+                        <h2>Your Order</h2>
+
+                        ${productHTML}
+
+                        <hr class="summary-divider">
+
+                        <div class="summary-row">
+
+                            <span>Subtotal</span>
+
+                            <strong>${formatPrice(subtotal)}</strong>
+
+                        </div>
+
+                        <div class="summary-row">
+
+                            <span>Delivery</span>
+
+                            <strong>Free</strong>
+
+                        </div>
+
+                        <div class="summary-row">
+
+                            <span>GST (18%)</span>
+
+                            <strong>${formatPrice(gst)}</strong>
+
+                        </div>
+
+                        <hr class="summary-divider">
+
+                        <div class="summary-row total-row">
+
+                            <span>Total Amount</span>
+
+                            <strong>${formatPrice(total)}</strong>
+
+                        </div>
+
+                        <div class="secure-note">
+
+                            ✓ Your order details will be saved in this browser.
+
+                            <br><br>
+
+                            ✓ This is a student project demonstration.
+
+                            <br><br>
+
+                            ✓ No real payment will be collected.
+
+                        </div>
+
+                        <a href="cart.html" class="back-cart">
+                            ← Return to Shopping Cart
+                        </a>
+
+                    </div>
+
+                </div>
+
+            `;
+
+            // FORM SUBMISSION
+
+            document.getElementById("checkoutForm")
+                .addEventListener("submit", placeOrder);
+
+        }
+
+        // PLACE ORDER FUNCTION
+
+        function placeOrder(event) {
+
+            event.preventDefault();
+
+            const fullName = document.getElementById("fullName").value.trim();
+
+            const phone = document.getElementById("phone").value.trim();
+
+            const email = document.getElementById("email").value.trim();
+
+            const address = document.getElementById("address").value.trim();
+
+            const city = document.getElementById("city").value.trim();
+
+            const state = document.getElementById("state").value.trim();
+
+            const pincode = document.getElementById("pincode").value.trim();
+
+            const payment = document.querySelector(
+                'input[name="payment"]:checked'
+            ).value;
+
+            // CHECK REQUIRED DETAILS
+
+            if (!fullName || !phone || !email || !address ||
+                !city || !state || !pincode) {
+
+                alert("Please fill in all required details.");
+
+                return;
+
+            }
+
+            // GENERATE ORDER ID
+
+            const orderId = "WV" + Date.now().toString().slice(-8);
+
+            // CREATE ORDER OBJECT
+
+            const order = {
+
+                orderId: orderId,
+
+                customer: {
+
+                    name: fullName,
+                    phone: phone,
+                    email: email,
+
+                    address: address,
+                    city: city,
+                    state: state,
+                    pincode: pincode,
+                    country: "India"
+
+                },
+
+                products: cart,
+
+                subtotal: subtotal,
+
+                gst: gst,
+
+                total: total,
+
+                paymentMethod: payment,
+
+                orderDate: new Date().toLocaleString("en-IN"),
+
+                status: "Order Placed"
+
+            };
+
+            // GET PREVIOUS ORDERS
+
+            let orders = JSON.parse(
+                localStorage.getItem("wearverseOrders")
+            ) || [];
+
+            // SAVE NEW ORDER
+
+            orders.push(order);
+
+            localStorage.setItem(
+                "wearverseOrders",
+                JSON.stringify(orders)
+            );
+
+            // CLEAR CART
+
+            localStorage.removeItem("wearverseCart");
+
+            cart = [];
+
+            // DISPLAY SUCCESS MESSAGE
+
+            document.getElementById("checkoutContent").innerHTML = `
+
+                <div class="success-box">
+
+                    <div class="success-icon">✓</div>
+
+                    <h2>Order Placed Successfully!</h2>
+
+                    <p>
+
+                        Thank you, ${fullName}!
+
+                        <br><br>
+
+                        Your order has been placed successfully.
+
+                        <br><br>
+
+                        Order ID: <strong>${orderId}</strong>
+
+                        <br><br>
+
+                        Total Amount: <strong>${formatPrice(total)}</strong>
+
+                        <br><br>
+
+                        Payment Method: <strong>${payment}</strong>
+
+                    </p>
+
+                    <a href="home.html">CONTINUE SHOPPING</a>
+
+                </div>
+
+            `;
+
+            updateCartCount();
+
+        }
+
+        // INITIALIZE PAGE
+
+        displayCheckout();
+
+    </script>
+
+</body>
+
+</html>

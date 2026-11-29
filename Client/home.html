@@ -1,0 +1,931 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WearVerse | Fashion For Everyone</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #faf9f6;
+            color: #222;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ANNOUNCEMENT BAR */
+
+        .announcement {
+            background-color: #25231f;
+            color: white;
+            text-align: center;
+            padding: 9px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background-color: #faf9f6;
+            padding: 18px 0;
+            border-bottom: 1px solid #e9e5df;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 31px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #292720;
+        }
+
+        .brand span {
+            color: #a27b52;
+        }
+
+        .navbar-nav .nav-link {
+            color: #292720;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #a27b52;
+        }
+
+        .nav-icons a {
+            color: #292720;
+            font-size: 19px;
+            margin-left: 17px;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 520px;
+            background:
+                linear-gradient(90deg,
+                rgba(20, 18, 15, 0.75),
+                rgba(20, 18, 15, 0.08)),
+                url("https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800")
+                center 35% / cover no-repeat;
+
+            display: flex;
+            align-items: center;
+            padding: 70px 8%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 590px;
+        }
+
+        .hero-small {
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 65px;
+            line-height: 1.12;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            max-width: 460px;
+        }
+
+        .main-btn {
+            display: inline-block;
+            background-color: #fff;
+            color: #24211c;
+            padding: 15px 35px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .main-btn:hover {
+            background-color: #b28c65;
+            color: white;
+        }
+
+        /* WELCOME MESSAGE */
+
+        .welcome-strip {
+            background-color: #eee9e1;
+            text-align: center;
+            padding: 17px;
+            font-size: 13px;
+            color: #51483e;
+        }
+
+        /* COMMON SECTION */
+
+        .section {
+            padding: 75px 0;
+        }
+
+        .section-label {
+            color: #a27b52;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 12px;
+            color: #292720;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #777168;
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+
+        /* CATEGORY CARDS */
+
+        .category-card {
+            position: relative;
+            height: 360px;
+            overflow: hidden;
+            background-color: #e8e2d9;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 55px 20px 25px;
+            color: white;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        }
+
+        .category-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .category-link {
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            border-bottom: 1px solid white;
+            padding-bottom: 5px;
+        }
+
+        /* PRODUCT CARDS */
+
+        .product-card {
+            background-color: white;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            background-color: #eeeae4;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: white;
+            color: #292720;
+            font-size: 10px;
+            padding: 7px 12px;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .product-info {
+            padding: 19px 15px;
+        }
+
+        .product-info h5 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .product-info p {
+            color: #a27b52;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .product-info a {
+            color: #292720;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #292720;
+            padding-bottom: 4px;
+        }
+
+        /* PROMOTIONAL BANNER */
+
+        .promo {
+            background-color: #ded3c5;
+            padding: 65px 25px;
+            text-align: center;
+        }
+
+        .promo h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .promo p {
+            color: #5e554c;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .dark-btn {
+            display: inline-block;
+            background-color: #292720;
+            color: white;
+            padding: 14px 30px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+        }
+
+        .dark-btn:hover {
+            background-color: #a27b52;
+            color: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #24231f;
+            color: white;
+            padding: 55px 0 20px;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand span {
+            color: #c29b71;
+        }
+
+        footer h6 {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        footer p, footer a {
+            color: #c6c1b8;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #49463f;
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 11px;
+            color: #aaa49a;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
+
+            .hero {
+                min-height: 420px;
+                padding: 55px 25px;
+                background-position: center;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .category-card {
+                height: 280px;
+            }
+
+            .product-image img {
+                height: 260px;
+            }
+
+            .promo h2 {
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="announcement">
+        FREE SHIPPING ON SELECTED ORDERS | DISCOVER YOUR STYLE
+    </div>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar navbar-expand-lg">
+
+        <div class="container">
+
+            <a class="navbar-brand brand" href="home.html">
+                WEAR<span>VERSE</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="home.html">HOME</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">ABOUT</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">SHOP</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">CONTACT</a>
+                    </li>
+
+                </ul>
+
+                <div class="nav-icons">
+
+                    <a href="cart.html" title="Shopping Cart">🛒</a>
+
+                    <a href="#" onclick="logout()" title="Logout">↪</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-small">
+                DISCOVER YOUR STYLE
+            </div>
+
+            <h1>Fashion That Defines You.</h1>
+
+            <p>
+                Explore a world of fashion where every outfit tells
+                a story. Discover styles that match your personality
+                and make every moment memorable.
+            </p>
+
+            <a href="products.html" class="main-btn">
+                EXPLORE COLLECTION →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- WELCOME MESSAGE -->
+
+    <div class="welcome-strip">
+
+        <span id="welcomeMessage">
+            Welcome to WearVerse. Find your perfect style.
+        </span>
+
+    </div>
+
+
+    <!-- CATEGORY SECTION -->
+
+    <section class="section">
+
+        <div class="container">
+
+            <div class="section-label">EXPLORE OUR COLLECTION</div>
+
+            <h2 class="section-title">Shop By Category</h2>
+
+            <p class="section-description">
+                Find something special for every member of your family.
+            </p>
+
+            <div class="row g-4">
+
+                <div class="col-6 col-md-3">
+
+                    <a href="products.html?category=Men">
+
+                        <div class="category-card">
+
+                            <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=700"
+                                alt="Men's Fashion">
+
+                            <div class="category-overlay">
+
+                                <h3>Men</h3>
+
+                                <span class="category-link">
+                                    EXPLORE →
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <div class="col-6 col-md-3">
+
+                    <a href="products.html?category=Women">
+
+                        <div class="category-card">
+
+                            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700"
+                                alt="Women's Fashion">
+
+                            <div class="category-overlay">
+
+                                <h3>Women</h3>
+
+                                <span class="category-link">
+                                    EXPLORE →
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <div class="col-6 col-md-3">
+
+                    <a href="products.html?category=Baby%20Girl">
+
+                        <div class="category-card">
+
+                            <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=700"
+                                alt="Baby Girl Fashion">
+
+                            <div class="category-overlay">
+
+                                <h3>Girl</h3>
+
+                                <span class="category-link">
+                                    EXPLORE →
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <div class="col-6 col-md-3">
+
+                    <a href="products.html?category=Baby%20Boy">
+
+                        <div class="category-card">
+
+                            <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=700"
+                                alt="Baby Boy Fashion">
+
+                            <div class="category-overlay">
+
+                                <h3>Boy</h3>
+
+                                <span class="category-link">
+                                    EXPLORE →
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED PRODUCTS -->
+
+    <section class="section pt-0">
+
+        <div class="container">
+
+            <div class="section-label">HANDPICKED FOR YOU</div>
+
+            <h2 class="section-title">Trending Now</h2>
+
+            <p class="section-description">
+                Explore some of our favourite fashion picks.
+            </p>
+
+            <div class="row g-4">
+
+
+                <!-- PRODUCT 1 -->
+
+                <div class="col-6 col-md-3">
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <span class="product-tag">BESTSELLER</span>
+
+                            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
+                                alt="Classic T-shirt">
+
+                        </div>
+
+                        <div class="product-info">
+
+                            <h5>Classic Men's T-Shirt</h5>
+
+                            <p>₹499</p>
+
+                            <a href="products.html">VIEW PRODUCT →</a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 2 -->
+
+                <div class="col-6 col-md-3">
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <span class="product-tag">TRENDING</span>
+
+                            <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"
+                                alt="Women's Dress">
+
+                        </div>
+
+                        <div class="product-info">
+
+                            <h5>Elegant Women's Dress</h5>
+
+                            <p>₹999</p>
+
+                            <a href="products.html">VIEW PRODUCT →</a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 3 -->
+
+                <div class="col-6 col-md-3">
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <span class="product-tag">NEW ARRIVAL</span>
+
+                            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"
+                                alt="Winter Jacket">
+
+                        </div>
+
+                        <div class="product-info">
+
+                            <h5>Premium Winter Jacket</h5>
+
+                            <p>₹1499</p>
+
+                            <a href="products.html">VIEW PRODUCT →</a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT 4 -->
+
+                <div class="col-6 col-md-3">
+
+                    <div class="product-card">
+
+                        <div class="product-image">
+
+                            <span class="product-tag">POPULAR</span>
+
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+                                alt="Casual Shoes">
+
+                        </div>
+
+                        <div class="product-info">
+
+                            <h5>Casual Fashion Shoes</h5>
+
+                            <p>₹1299</p>
+
+                            <a href="products.html">VIEW PRODUCT →</a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROMOTIONAL SECTION -->
+
+    <section class="promo">
+
+        <div class="container">
+
+            <div class="section-label">THE WEARVERSE EXPERIENCE</div>
+
+            <h2>Style Is A Way To Say Who You Are.</h2>
+
+            <p>
+                Discover fashion that brings confidence,
+                comfort and individuality together.
+            </p>
+
+            <a href="products.html" class="dark-btn">
+                SHOP THE COLLECTION →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+
+                    <div class="footer-brand">
+                        WEAR<span>VERSE</span>
+                    </div>
+
+                    <p>
+                        Your style. Your world. Discover fashion
+                        that celebrates your individuality.
+                    </p>
+
+                </div>
+
+
+                <div class="col-6 col-md-2">
+
+                    <h6>QUICK LINKS</h6>
+
+                    <p><a href="home.html">Home</a></p>
+
+                    <p><a href="about.html">About Us</a></p>
+
+                    <p><a href="products.html">Shop</a></p>
+
+                    <p><a href="contact.html">Contact</a></p>
+                    
+                    <p><a href="feedback.html">Feedback</a></p>
+
+                </div>
+
+
+                <div class="col-6 col-md-3">
+
+                    <h6>SHOP CATEGORIES</h6>
+
+                    <p><a href="products.html?category=Men">Men</a></p>
+
+                    <p><a href="products.html?category=Women">Women</a></p>
+
+                    <p><a href="products.html?category=Baby%20Girl">Baby Girl</a></p>
+
+                    <p><a href="products.html?category=Baby%20Boy">Baby Boy</a></p>
+
+                </div>
+
+
+                <div class="col-md-3">
+
+                    <h6>CONTACT</h6>
+
+                    <p>Email: support@wearverse.com</p>
+
+                    <p>Online Shopping Store</p>
+
+                    <p>India</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                © 2026 WearVerse. All Rights Reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- BOOTSTRAP JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- CUSTOM JAVASCRIPT -->
+
+    <script>
+
+        // CHECK USER LOGIN
+
+        let currentUser = JSON.parse(
+            localStorage.getItem("currentUser")
+        );
+
+        if (!currentUser) {
+
+            alert("Please login first!");
+
+            window.location.href = "login.html";
+
+        } else {
+
+            document.getElementById("welcomeMessage").innerHTML =
+                "Welcome, " + currentUser.name +
+                "! Happy Shopping at WearVerse.";
+
+        }
+
+
+        // LOGOUT FUNCTION
+
+        function logout() {
+
+            localStorage.removeItem("currentUser");
+
+            alert("You have been logged out successfully!");
+
+            window.location.href = "../index.html#login";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

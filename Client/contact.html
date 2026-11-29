@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact the WearVerse customer care team for help with orders, products and shopping questions.">
+    <title>Contact Us | WearVerse</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --ink: #292720;
+            --muted: #77736b;
+            --accent: #a27b52;
+            --paper: #faf9f6;
+            --sand: #eee9df;
+            --line: #e6e1d8;
+            --white: #fff;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--ink);
+            background: var(--paper);
+            line-height: 1.6;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button, input, select, textarea { font: inherit; }
+
+        .announcement {
+            background: var(--ink);
+            color: var(--white);
+            text-align: center;
+            padding: 9px 12px;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 18px 7%;
+            background: rgba(250, 249, 246, .97);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            flex-shrink: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        .nav-links a {
+            font-size: 11px;
+            letter-spacing: 1.2px;
+            transition: color .2s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a[aria-current="page"] { color: var(--accent); }
+        .cart-link {
+            border: 1px solid var(--accent);
+            padding: 7px 12px;
+        }
+
+        .page-banner {
+            padding: 66px 20px 62px;
+            text-align: center;
+            background: var(--sand);
+        }
+        .eyebrow {
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 3px;
+        }
+        .page-banner h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 500;
+            line-height: 1.15;
+        }
+        .page-banner h1 span { color: var(--accent); }
+        .page-banner .intro {
+            max-width: 580px;
+            margin: 15px auto 0;
+            color: #6e6a62;
+            font-size: 14px;
+        }
+
+        main { padding: 58px 7% 75px; }
+        .contact-layout {
+            display: grid;
+            grid-template-columns: minmax(250px, .85fr) minmax(320px, 1.35fr);
+            gap: 46px;
+            max-width: 1120px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .contact-copy { padding: 8px 0; }
+        .contact-copy h2,
+        .form-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 500;
+            line-height: 1.25;
+        }
+        .contact-copy > p {
+            margin: 13px 0 28px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .help-card {
+            display: flex;
+            gap: 14px;
+            padding: 17px 0;
+            border-top: 1px solid var(--line);
+        }
+        .help-icon {
+            display: grid;
+            place-items: center;
+            flex: 0 0 40px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--sand);
+            color: var(--accent);
+            font-size: 17px;
+        }
+        .help-card h3 { margin-bottom: 3px; font-size: 13px; }
+        .help-card p { color: var(--muted); font-size: 12px; }
+        .help-card a { color: var(--accent); font-weight: 600; }
+
+        .contact-form {
+            padding: 32px;
+            background: var(--white);
+            border: 1px solid var(--line);
+            box-shadow: 0 12px 35px rgba(41, 39, 32, .055);
+        }
+        .form-heading { margin-bottom: 23px; }
+        .form-heading p { margin-top: 7px; color: var(--muted); font-size: 12px; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px 15px;
+        }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field.full { grid-column: 1 / -1; }
+        label { font-size: 11px; font-weight: 600; }
+        input, select, textarea {
+            width: 100%;
+            border: 1px solid #dedbd3;
+            border-radius: 2px;
+            background: #fff;
+            color: var(--ink);
+            padding: 12px 13px;
+            font-size: 12px;
+            outline: none;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+        input, select { min-height: 44px; }
+        textarea { min-height: 145px; resize: vertical; }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(162, 123, 82, .10);
+        }
+        .hint { color: var(--muted); font-size: 10px; }
+
+        .submit-button {
+            width: 100%;
+            min-height: 46px;
+            margin-top: 19px;
+            border: 1px solid var(--ink);
+            background: var(--ink);
+            color: #fff;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            transition: background .2s ease, border-color .2s ease;
+        }
+        .submit-button:hover { background: var(--accent); border-color: var(--accent); }
+
+        .form-status {
+            min-height: 20px;
+            margin-top: 12px;
+            font-size: 11px;
+        }
+        .form-status.success { color: #28643b; }
+        .form-status.error { color: #a33232; }
+        footer {
+            padding: 42px 7% 20px;
+            background: var(--ink);
+            color: #fff;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .footer-logo {
+            margin-bottom: 9px;
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+        .footer-content p { color: #c7c2b9; font-size: 12px; }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 20px;
+            font-size: 11px;
+        }
+        .footer-links a:hover { color: #c29b71; }
+        .copyright {
+            margin-top: 28px;
+            padding-top: 17px;
+            border-top: 1px solid #514e46;
+            color: #aaa;
+            text-align: center;
+            font-size: 10px;
+        }
+
+        @media (max-width: 850px) {
+            .navbar { padding: 16px 5%; }
+            .nav-links { gap: 15px; }
+            .contact-layout { gap: 28px; }
+            main { padding-right: 5%; padding-left: 5%; }
+        }
+        @media (max-width: 680px) {
+            .navbar { align-items: flex-start; flex-direction: column; }
+            .nav-links { justify-content: flex-start; gap: 12px 17px; }
+            .nav-links a { font-size: 10px; }
+            .contact-layout { grid-template-columns: 1fr; }
+            .contact-form { padding: 23px 18px; }
+            .page-banner { padding: 48px 18px; }
+            main { padding-top: 38px; padding-bottom: 48px; }
+        }
+        @media (max-width: 420px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .field.full { grid-column: auto; }
+            .logo { font-size: 24px; }
+            .footer-links { gap: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="announcement">FREE SHIPPING ON ORDERS ABOVE ₹1999</div>
+
+    <nav class="navbar" aria-label="Main navigation">
+        <a href="home.html" class="logo">WEAR<span>VERSE</span></a>
+        <div class="nav-links">
+            <a href="home.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <a href="products.html">SHOP</a>
+            <a href="contact.html" aria-current="page">CONTACT</a>
+            <a href="feedback.html">FEEDBACK</a>
+            <a href="cart.html" class="cart-link">🛒 CART <span id="cartCount">0</span></a>
+        </div>
+    </nav>
+
+    <header class="page-banner">
+        <p class="eyebrow">WE ARE HERE TO HELP</p>
+        <h1>Get in <span>Touch</span></h1>
+        <p class="intro">Have a question about an order, a product, or your shopping experience? Send us a message.</p>
+    </header>
+
+    <main>
+        <div class="contact-layout">
+            <section class="contact-copy" aria-labelledby="contact-title">
+                <p class="eyebrow">CONTACT WEARVERSE</p>
+                <h2 id="contact-title">Let's talk about what you need.</h2>
+                <p>Choose a topic and share a few details. Adding your order number, when relevant, will help identify what your message is about.</p>
+
+                <div class="help-card">
+                    <div class="help-icon" aria-hidden="true">◎</div>
+                    <div>
+                        <h3>Order assistance</h3>
+                        <p>For delivery, payment, checkout or order-related questions, include your order number in the form.</p>
+                    </div>
+                </div>
+                <div class="help-card">
+                    <div class="help-icon" aria-hidden="true">◇</div>
+                    <div>
+                        <h3>Product questions</h3>
+                        <p>Ask us about product details, available sizes, colours or categories.</p>
+                    </div>
+                </div>
+                <div class="help-card">
+                    <div class="help-icon" aria-hidden="true">✦</div>
+                    <div>
+                        <h3>Share your experience</h3>
+                        <p>For general suggestions, you can also visit our <a href="feedback.html">Feedback page</a>.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact-form" aria-labelledby="form-title">
+                <div class="form-heading">
+                    <p class="eyebrow">SEND A MESSAGE</p>
+                    <h2 id="form-title">How can we help?</h2>
+                    <p>Complete the form below and submit your message.</p>
+                </div>
+
+                <form id="contactForm" novalidate>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="fullName">Full Name *</label>
+                            <input id="fullName" name="fullName" type="text" placeholder="Enter your full name" maxlength="80" autocomplete="name" required>
+                        </div>
+                        <div class="field">
+                            <label for="email">Email Address *</label>
+                            <input id="email" name="email" type="email" placeholder="Enter your email" maxlength="120" autocomplete="email" required>
+                        </div>
+                        <div class="field">
+                            <label for="topic">What's this about? *</label>
+                            <select id="topic" name="topic" required>
+                                <option value="">Select a topic</option>
+                                <option value="Order / Delivery">Order / Delivery</option>
+                                <option value="Payment">Payment</option>
+                                <option value="Product Information">Product Information</option>
+                                <option value="Return / Exchange">Return / Exchange</option>
+                                <option value="Website Issue">Website Issue</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="orderNumber">Order Number <span class="hint">(optional)</span></label>
+                            <input id="orderNumber" name="orderNumber" type="text" placeholder="e.g. WV-1001" maxlength="40">
+                        </div>
+                        <div class="field full">
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" name="message" placeholder="Tell us how we can help..." minlength="10" maxlength="1500" required></textarea>
+                            <span class="hint">Please enter at least 10 characters.</span>
+                        </div>
+                    </div>
+                    <button class="submit-button" type="submit">SUBMIT MESSAGE</button>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">WEARVERSE</div>
+                <p>Your Style. Your World.</p>
+                <p>Discover fashion that expresses you.</p>
+            </div>
+            <div class="footer-links">
+                <a href="home.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="products.html">Shop</a>
+                <a href="contact.html">Contact</a>
+                <a href="feedback.html">Feedback</a>
+                <a href="cart.html">Cart</a>
+            </div>
+        </div>
+        <div class="copyright">© 2026 WearVerse. All Rights Reserved.</div>
+    </footer>
+
+    <script>
+        // Keep the cart count consistent with the other customer pages.
+        (function updateCartCount() {
+            const countElement = document.getElementById('cartCount');
+            if (!countElement) return;
+
+            try {
+                const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                const count = Array.isArray(cart)
+                    ? cart.reduce((total, item) => total + (Number(item.quantity || item.qty || 1) || 0), 0)
+                    : 0;
+                countElement.textContent = count;
+            } catch (error) {
+                countElement.textContent = '0';
+            }
+        })();
+
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+
+        function showStatus(message, type) {
+            formStatus.textContent = message;
+            formStatus.className = 'form-status ' + type;
+        }
+
+        contactForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const topic = document.getElementById('topic').value;
+            const orderNumber = document.getElementById('orderNumber').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (fullName.length < 2) {
+                showStatus('Please enter your full name.', 'error');
+                document.getElementById('fullName').focus();
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showStatus('Please enter a valid email address.', 'error');
+                document.getElementById('email').focus();
+                return;
+            }
+            if (!topic) {
+                showStatus('Please select a topic.', 'error');
+                document.getElementById('topic').focus();
+                return;
+            }
+            if (message.length < 10) {
+                showStatus('Please write a message of at least 10 characters.', 'error');
+                document.getElementById('message').focus();
+                return;
+            }
+
+            let messages = [];
+            try {
+                const saved = JSON.parse(localStorage.getItem('wearVerseContactMessages') || '[]');
+                messages = Array.isArray(saved) ? saved : [];
+            } catch (error) {
+                messages = [];
+            }
+
+            messages.push({
+                id: 'MSG-' + Date.now(),
+                fullName: fullName,
+                email: email,
+                topic: topic,
+                orderNumber: orderNumber,
+                message: message,
+                submittedAt: new Date().toISOString()
+            });
+
+            try {
+                localStorage.setItem('wearVerseContactMessages', JSON.stringify(messages));
+                contactForm.reset();
+                showStatus('Thank you! Your message has been saved successfully.', 'success');
+            } catch (error) {
+                showStatus('This browser could not save the message. Please try again.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>
